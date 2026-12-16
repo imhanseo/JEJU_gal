@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈 GAL 프로젝트 발표</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--oat:#ece5d6;--white:#fffdf8;--ink:#231d18;--sub:#5b5046;--gam:#7a4226;--deep:#4a2716;--stone:#262422;--pale:#d9b48c;--green:#c3d46b;--red:#c3261b;
+  --title:"Do Hyeon","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#12100e;color:var(--ink);font:23px/1.5 var(--body);word-break:keep-all;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
+.s{position:absolute;inset:0;display:none;flex-direction:column;padding:60px 76px 78px;overflow:hidden;isolation:isolate}
+.s.on{display:flex}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.16}
+h1{font-size:118px;line-height:1.02}h2{font-size:52px}h3{font-size:30px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.oat{background:var(--oat)}.white{background:var(--white)}.stone{background:var(--stone);color:var(--white)}.gam{background:var(--gam);color:#fff}.deep{background:var(--deep);color:#fff}.pale{background:var(--pale)}
+.lead{margin-top:14px;max-width:38em}
+.fill{flex:1;margin-top:34px;min-height:0}
+.src{position:absolute;left:76px;bottom:24px;font-size:17px;opacity:.78}
+.g2,.g3,.g4,.g5{display:grid;gap:22px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bg{position:absolute;inset:0;z-index:-2}.shade::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 12%,rgba(34,18,9,.9) 86%)}
+.end{justify-content:flex-end;color:#fff}
+/* 반쪽 사진 */
+.half{padding-right:660px;justify-content:center}.half>.pic{position:absolute;inset:0 0 0 auto;width:590px}
+.huge{font:190px/1 var(--title)}
+/* 막대 */
+.bars{display:grid;gap:20px}
+.bars li{display:grid;grid-template-columns:var(--l,250px) minmax(0,1fr);gap:16px;align-items:center;font-size:21px;line-height:1.3}
+.bars span{display:flex;align-items:center;gap:12px;font-weight:700}
+.bars i{height:34px;width:calc(var(--w)*var(--k,1)*1%);background:#b9a894;border-radius:0 3px 3px 0}
+.bars .hit i{background:var(--gam)}.bars .hit{font-weight:700}
+.stack{display:flex;gap:3px;height:112px;margin-top:44px}
+.stack div{display:flex;flex-direction:column;justify-content:center;padding:0 18px;flex:var(--w) 0 0;line-height:1.25;font-size:20px}
+.stack b{font:38px/1.1 var(--title)}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;align-items:end;border-bottom:3px solid var(--ink)}
+.cols div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font:34px/1.3 var(--title)}
+.cols i{height:calc(var(--w)*1.8%);background:#b9a894;border-radius:3px 3px 0 0}.cols .hit i{background:var(--gam)}
+.names{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:10px 0 24px;text-align:center;font-size:21px}
+/* 상자 */
+.card{padding:26px 26px;background:var(--white);color:var(--ink);border-radius:4px}
+.card h3{font-size:36px}.card p,.card li{margin-top:12px;font-size:25px;line-height:1.42}.g4 .card{padding:24px 20px}.g4 .card h3{font-size:31px}.g4 .card p{font-size:24px}
+.num{font:60px/1.1 var(--title);color:var(--gam)}
+.new{display:inline-block;padding:0 9px;background:var(--green);color:var(--ink);border-radius:3px;font:700 17px/1.6 var(--body);vertical-align:middle}
+/* 과정 */
+.path{align-items:stretch}.path li{display:flex;flex-direction:column;padding:24px 20px;border-radius:3px;font-size:24px;line-height:1.4}
+.path b{font:34px/1.2 var(--title);margin-bottom:10px;font-weight:400}
+.five li{font-size:22px}.five b{font-size:30px}
+/* 팔레트 */
+.pal{display:grid;grid-template-columns:repeat(6,1fr);height:118px;margin-top:30px}.pal div{display:flex;align-items:flex-end;padding:10px;font-size:17px;line-height:1.25}
+/* 사진 상품 */
+.goods figure{display:flex;flex-direction:column}.goods img{height:350px}.goods h3{margin-top:14px;font-size:27px}.goods p{font-size:19px;line-height:1.4}.goods .p{font-weight:700}
+/* 구조도 */
+.line{position:relative;margin-top:26px;padding-top:26px}.line::before{content:"";position:absolute;left:-30px;right:-30px;top:8px;height:5px;background:#57493c}
+.cloth{position:relative;height:396px;padding:26px 16px;border-radius:2px 2px 5px 5px;font-size:18px;line-height:1.4}
+.cloth::before,.cloth::after{content:"";position:absolute;top:-28px;width:12px;height:38px;background:#e3bd84;border:2px solid #57493c;border-radius:3px}.cloth::before{left:22px}.cloth::after{right:22px}
+.cloth h3{font-size:29px;margin-bottom:12px}
+.cloth div{margin-top:9px;padding:8px 10px;border:2px solid currentColor;border-radius:3px}.cloth .maybe{border-style:dashed}
+.bar{display:flex;justify-content:center;gap:0;align-items:center;margin-top:20px}.bar b{padding:8px 26px;background:var(--white);border:2px solid #57493c;border-radius:4px;font:26px/1.3 var(--title)}.bar i{width:46px;height:3px;background:#57493c}.bar small{font:18px var(--body)}
+.key{display:flex;gap:22px;font-size:18px;align-items:center}.key span{display:flex;gap:8px;align-items:center}.key i{width:30px;height:19px;border:2px solid currentColor;border-radius:3px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:30px}
+/* 흐름도 */
+.flow{row-gap:26px;column-gap:40px}
+.step{position:relative;display:flex;flex-direction:column}
+.step .n{display:grid;place-items:center;height:104px;padding:8px 14px;background:var(--white);border:3px solid #57493c;border-radius:8px;text-align:center;font:26px/1.25 var(--title)}
+.step .ask{border:0;border-radius:0;background:#7d5a3f;color:#fff;clip-path:polygon(11% 0,89% 0,100% 50%,89% 100%,11% 100%,0 50%)}
+.step .bad{border-color:var(--red)}.step p{margin-top:8px;font-size:19px;line-height:1.4}.step p.r{color:#a51c12;font-weight:500}
+.step:not(:nth-child(4n))::after{content:"";position:absolute;left:calc(100% + 8px);top:43px;border:9px solid transparent;border-left:16px solid #57493c;border-right:0}
+/* 막힘 */
+.three{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:20px 34px;font-size:22px;line-height:1.4}
+.three>div{position:relative;padding:22px 22px;background:var(--white);border:2px solid #57493c;border-radius:6px}.three h3{font-size:30px;margin-bottom:4px}
+.three .stop{background:#fdeae6;border-color:var(--red)}.three .stop h3{color:#a51c12}.three .open{background:#eef3cf;border-color:#66752a}
+.three>div:not(.open)::after{content:"";position:absolute;left:calc(100% + 11px);top:calc(50% - 9px);border:9px solid transparent;border-left:14px solid #57493c;border-right:0}
+/* 조작 */
+#ui{position:fixed;right:14px;bottom:12px;z-index:5;display:flex;align-items:center;gap:6px;color:#fff;font-size:15px}
+#ui button{min-width:44px;height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(20,14,10,.78);color:#fff;font:inherit;cursor:pointer}
+#ui output{min-width:64px;height:44px;line-height:44px;text-align:center;background:rgba(20,14,10,.78);border-radius:4px}
+#ui{transition:opacity .3s}.idle #ui:not(:focus-within){opacity:0}@media(hover:none){.idle #ui{opacity:.85!important}}
+:focus-visible{outline:3px solid #6aa0ff;outline-offset:2px}
+#note{position:fixed;left:0;right:0;bottom:0;z-index:4;max-height:34vh;overflow:auto;padding:18px max(5vw,16px) 66px;background:rgba(18,12,8,.95);color:#fff;font-size:19px}
+[hidden]{display:none!important}
+@page{size:1280px 720px;margin:0}
+@media print{html,body{height:auto;overflow:visible;background:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}#ui,#note{display:none!important}#stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible}.s{display:flex;position:relative;inset:auto;width:1280px;height:720px;break-after:page}}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="s shade end" data-note="제주 전통 갈옷의 감물염색을 요즘 입고 싶은 빈티지 워크웨어로 풀어낸 브랜드, 갈 GAL을 소개하겠습니다.">
+  <img class="bg" src="images/house.jpg" alt="감물 천이 걸린 제주 돌집 매장">
+  <h1>입을수록<br>제주색이 된다</h1>
+  <p style="margin-top:20px;font-size:29px">갈 GAL, 제주 감물염색 빈티지 워크웨어 브랜드 기획</p>
+</section>
+
+<section class="s oat" data-note="설문으로 사람들의 생각을 먼저 듣고, 그 결과로 기획서를 고쳤습니다. 그다음 사람, 기능, 메뉴, 화면 순서로 좁혀 왔습니다.">
+  <h2>설문에서 화면까지, 이렇게 좁혀 왔다</h2>
+  <p class="lead">앞 단계의 결과를 다음 단계의 근거로 썼습니다.</p>
+  <ol class="fill g3 path" style="grid-auto-rows:1fr">
+    <li style="background:#4a2716;color:#fff"><b>설문 조사</b>10문항, 연습용 가상 응답 50건을 분석</li>
+    <li style="background:#66391f;color:#fff"><b>기획서</b>대상, 문제, 제품, 매장을 설문 결과로 수정</li>
+    <li style="background:#7f4f2e;color:#fff"><b>페르소나</b>대표 그룹 4개에서 한 명씩, 핵심은 이하린</li>
+    <li style="background:#c08f5f"><b>기능 목록</b>후보 10개를 세 단계로 나눔</li>
+    <li style="background:#d5ae83"><b>구조도와 흐름도</b>메뉴를 묶고, 헤맬 만한 곳을 찾음</li>
+    <li style="background:#e8d0ad"><b>화면 목록</b>처음 만들 화면 5개를 정함</li>
+  </ol>
+</section>
+
+<section class="s deep half" data-note="갈옷은 제주 사람들이 밭일할 때 입던 작업복입니다. 풋감 즙으로 물들이고 햇빛에 말려 색을 냅니다. 작업복이라는 점이 빈티지 워크웨어와 잘 맞습니다.">
+  <h2>갈옷은 원래<br>제주의 워크웨어였다</h2>
+  <p class="lead">제주 사람들이 밭일할 때 입던 옷. 풋감 즙으로 물들이고 햇빛에 말려 색을 냈습니다.</p>
+  <p class="lead">갈 GAL은 이 감물염색을 요즘 매일 입는 빈티지 워크웨어로 다시 풀어냅니다.</p>
+  <img class="pic" src="images/counter.jpg" alt="감물 병과 재봉틀이 놓인 작업대">
+</section>
+
+<section class="s white" data-note="여행지에서 옷이나 기념품을 사 본 42명 중 16명, 38퍼센트가 여행 뒤에 거의 쓰지 않는다고 했습니다. 그래서 기념품이 아니라 매일 입는 옷을 만들기로 했습니다.">
+  <h2>여행지에서 산 옷은 여행이 끝나면 잊힌다</h2>
+  <div class="fill g2" style="align-items:center;grid-template-columns:400px 1fr;gap:60px">
+    <div><p class="huge" style="color:var(--gam)">38%</p><p>여행지에서 사 본 42명 중 16명이<br><b>거의 입거나 쓰지 않는다</b></p></div>
+    <div><ul class="bars" style="--k:1.9">
+      <li style="--w:21"><em style="font-style:normal">자주 입거나 쓴다</em><span><i></i>9명</span></li>
+      <li style="--w:40"><em style="font-style:normal">가끔 입거나 쓴다</em><span><i></i>17명</span></li>
+      <li class="hit" style="--w:38"><em style="font-style:normal">거의 쓰지 않는다</em><span><i></i>16명</span></li></ul>
+      <h3 style="margin-top:44px">그래서 기념품이 아니라 매일 입는 옷을 만든다</h3></div>
+  </div>
+  <p class="src">설문 6번, 산 적이 없는 8명은 뺀 결과</p>
+</section>
+
+<section class="s stone" data-note="이 설문은 AI로 만든 연습용 가상 응답입니다. 숫자는 방향을 잡는 용도로만 썼고, 실제 고객 조사가 남은 일입니다.">
+  <h2>설문 50건으로 방향을 잡았다</h2>
+  <div class="fill g3" style="align-items:center">
+    <div><p class="huge" style="color:var(--pale);font-size:116px">50건</p><p>연령대와 제주와의 관계가 다른 응답</p></div>
+    <div><p class="huge" style="color:var(--pale);font-size:116px">10문항</p><p>옷 취향, 가격, 매장 경험, 재방문 이유</p></div>
+    <div><p class="huge" style="color:var(--pale);font-size:116px">4그룹</p><p>관계와 빈티지 관심도로 나눈 대표 그룹</p></div>
+  </div>
+  <p style="padding:18px 24px;background:var(--pale);color:var(--ink);border-radius:4px"><b>AI로 만든 연습용 가상 응답입니다.</b> 이 발표의 설문 숫자는 모두 여기서 나왔고, 실제 고객 조사로 다시 확인해야 합니다.</p>
+</section>
+
+<section class="s white" data-note="색이 바래는 건 보통 단점이라고 생각하는데, 72퍼센트가 괜찮다고 했습니다. 그래서 바래는 색을 대표 장점으로 내세웁니다.">
+  <h2>바래는 색은 약점이 아니라 매력이다</h2>
+  <p class="lead">햇빛과 세탁으로 색이 옅어지는 옷, <b>72%가 괜찮다</b>고 답했습니다.</p>
+  <div class="stack">
+    <div style="--w:38;background:var(--gam);color:#fff"><b>38%</b>멋이 생겨 좋다</div><div style="--w:34;background:#b5794c;color:#1d120a"><b>34%</b>상관없다</div>
+    <div style="--w:20;background:#ddd3c3"><b>20%</b>새 옷 색이 좋다</div><div style="--w:8;background:#ece6da;padding:0 8px"><b>8%</b>모름</div>
+  </div>
+  <div class="fill g2" style="gap:50px;align-items:center">
+    <div><h3>멋이 생겨 좋다는 19명 중 32%는</h3><p style="margin-top:8px">스웨트셔츠 한 벌에 8만 원 이상도 낼 수 있습니다. 전체 평균은 18%입니다.</p></div>
+    <div><h3>브랜드에 이렇게 담았다</h3><p style="margin-top:8px">새 옷과 1년 입은 옷을 나란히 보여 주는 것이 갈 GAL의 첫인사입니다.</p></div>
+  </div>
+  <p class="src">설문 5번·7번, 응답 50건</p>
+</section>
+
+<section class="s oat" data-note="처음 오게 하는 이유와 다시 오게 하는 이유가 달랐습니다. 첫 방문은 염색 체험이, 재방문은 계절 신제품과 수선이 이끕니다.">
+  <h2>체험이 처음 부르고, 신제품과 수선이 다시 부른다</h2>
+  <div class="fill g2" style="gap:56px">
+    <div><h3>매장에서 해 보고 싶은 것</h3><ul class="bars" style="--l:190px;--k:1.5;margin-top:22px">
+      <li class="hit" style="--w:46">감물염색 체험<span><i></i>46%</span></li><li style="--w:28">지역 협업 소품<span><i></i>28%</span></li><li style="--w:24">현장 수선<span><i></i>24%</span></li><li style="--w:20">둘러보기만<span><i></i>20%</span></li><li style="--w:14">손님 옷 구경<span><i></i>14%</span></li></ul></div>
+    <div><h3>다시 찾는 이유</h3><ul class="bars" style="--l:190px;--k:1.5;margin-top:22px">
+      <li class="hit" style="--w:38">계절 한정 신제품<span><i></i>38%</span></li><li class="hit" style="--w:28">무료 수선·재염색<span><i></i>28%</span></li><li style="--w:20">제주에 갈 일<span><i></i>20%</span></li><li style="--w:14">특별히 없음<span><i></i>14%</span></li><li style="--w:12">내 옷 사진 전시<span><i></i>12%</span></li><li style="--w:8">염색 다시 하기<span><i></i>8%</span></li></ul></div>
+  </div>
+  <p class="src">설문 8번·9번, 응답 50건, 최대 2개 선택</p>
+</section>
+
+<section class="s white" data-note="스웨트셔츠 한 벌에 3만에서 5만 원이 가장 많고, 12만 원 이상은 한 명도 없었습니다. 그래서 5만 원 이하 소품과 5만에서 8만 원 스웨트로 나눴습니다.">
+  <h2>가격의 기준선은 5만 원</h2>
+  <p class="lead">제주에서 만든 스웨트셔츠 한 벌에 낼 수 있는 금액</p>
+  <div class="cols" style="height:290px;margin-top:20px">
+    <div>18%<i style="--w:18"></i></div><div class="hit">40%<i style="--w:40"></i></div><div>22%<i style="--w:22"></i></div><div>18%<i style="--w:18"></i></div><div>0%<i style="--w:0"></i></div><div>2%<i style="--w:2"></i></div>
+  </div>
+  <div class="names"><span>3만 원 미만</span><b>3~5만 원</b><span>5~8만 원</span><span>8~12만 원</span><span>12만 원 이상</span><span>안 산다</span></div>
+  <div class="g2"><p><b>처음 만나는 소품:</b> 5만 원 이하</p><p><b>대표 스웨트:</b> 5~8만 원</p></div>
+  <p class="src">설문 7번, 응답 50건</p>
+</section>
+
+<section class="s oat" data-note="제주와의 관계와 빈티지 관심도, 두 기준으로 겹치지 않게 네 그룹으로 나눴습니다. 가장 큰 그룹은 빈티지 팬 여행자입니다.">
+  <h2>응답자는 네 그룹으로 나뉜다</h2>
+  <div class="stack" style="height:100px;margin-top:30px">
+    <div style="--w:44;background:var(--gam);color:#fff"><b>44%</b></div><div style="--w:24;background:#b5794c;color:#1d120a"><b>24%</b></div><div style="--w:18;background:#6c6b45;color:#fff"><b>18%</b></div><div style="--w:14;background:#bdb3a4"><b>14%</b></div>
+  </div>
+  <div class="fill g4">
+    <div class="card"><h3>빈티지 팬 여행자</h3><p><b>22명, 첫 번째 손님</b></p><p>바래는 색을 좋아하지만 가격 앞에서 망설인다</p></div>
+    <div class="card"><h3>체험 탐색형</h3><p><b>12명</b></p><p>빈티지는 잘 몰라도 염색 체험은 해 보고 싶다</p></div>
+    <div class="card"><h3>동네 단골 후보</h3><p><b>9명, 제주 주민</b></p><p>고쳐 가며 오래 입을 옷과 동네 가게를 찾는다</p></div>
+    <div class="card"><h3>실속 관망형</h3><p><b>7명, 참고만</b></p><p>편하게 둘러보고 부담 없는 물건을 산다</p></div>
+  </div>
+  <p class="src">그룹 인원이 7~22명으로 적어 방향을 잡는 참고용</p>
+</section>
+
+<section class="s gam" data-note="핵심 페르소나는 이하린입니다. 가장 큰 그룹이고, 바래는 옷이 좋다고 한 19명 중 13명이 이 그룹에 있습니다. 이름과 사연은 지어낸 것입니다.">
+  <h2>가장 먼저 만족시킬 사람, 이하린</h2>
+  <div class="fill g2" style="grid-template-columns:1.05fr 1fr;gap:56px;align-items:center">
+    <div><p style="font:38px/1.35 var(--title)">“입을수록 멋있어지는 옷이라니 딱 제 취향인데, 여행 와서 쓰기엔 가격이 고민돼요.”</p>
+      <p style="margin-top:26px">25세, 서울의 카페 바리스타. 쉬는 날 빈티지 숍을 다니고 가을에 다시 제주에 갈 계획입니다.</p>
+      <p style="margin-top:14px"><b>여행 2주 전 밤, 집 침대에서</b> 휴대폰으로 염색 체험을 예약합니다.</p></div>
+    <div class="card" style="padding:34px"><ul class="bars" style="--l:220px;--k:.95">
+      <li class="hit" style="--w:59">바래는 멋이 좋다<span><i></i>59%</span></li><li class="hit" style="--w:55">염색 체험을 원한다<span><i></i>55%</span></li><li class="hit" style="--w:55">계절 신제품을 원한다<span><i></i>55%</span></li><li class="hit" style="--w:55">5만 원 미만까지만<span><i></i>55%</span></li></ul>
+      <p style="margin-top:24px">바래는 옷이 ‘멋이 생겨 좋다’는 19명 중 <b>13명이 이 그룹</b>입니다.</p></div>
+  </div>
+  <p class="src">빈티지 팬 여행자 22명 안에서의 비율, 인물은 지어낸 페르소나</p>
+</section>
+
+<section class="s oat" data-note="나머지 세 사람입니다. 오지훈은 체험, 고미정은 수선을 원합니다. 최민석은 주력 손님이 아니어서 편하게 둘러볼 수 있게만 합니다.">
+  <h2>함께 생각한 세 사람</h2>
+  <div class="fill g3">
+    <div class="card"><h3>오지훈, 34세</h3><p>앱 개발자, 체험 탐색형</p><p style="font:31px/1.3 var(--title);margin-top:20px">“물건보다 직접 해 본 게 기억에 남더라고요.”</p><p style="margin-top:20px"><b>바라는 것</b><br>일정에 넣기 쉬운 짧은 체험, 평소 옷과 어울리는 디자인</p></div>
+    <div class="card"><h3>고미정, 47세</h3><p>제주 동네 책방 운영, 단골 후보</p><p style="font:31px/1.3 var(--title);margin-top:20px">“우리 동네 가게처럼 들를 수 있으면 자주 가죠.”</p><p style="margin-top:20px"><b>바라는 것</b><br>무료 수선과 재염색, 계절 신제품, 지역 협업 소품</p></div>
+    <div class="card"><h3>최민석, 37세</h3><p>물류회사 대리, 실속 관망형</p><p style="font:31px/1.3 var(--title);margin-top:20px">“일부러 낡아 보이게 만든 옷을 왜 더 비싸게 사는지 잘 모르겠어요.”</p><p style="margin-top:20px"><b>바라는 것</b><br>권유 없이 둘러보기, 부담 없는 가격</p></div>
+  </div>
+</section>
+
+<section class="s white half" data-note="핵심 이야기는 옷이 입는 사람의 시간과 제주 햇빛으로 바래 간다는 것입니다. 색은 감물과 풋감, 현무암에서 가져왔습니다.">
+  <h2>옷이 입는 사람의 시간과<br>제주 햇빛으로 바래 간다</h2>
+  <p class="lead">새 옷일 때보다 1년을 입었을 때 가장 멋있는 옷. 감물염색에 빈티지 워크웨어를 더했습니다.</p>
+  <div class="pal"><div style="background:#7a4226;color:#fff">감물 브라운</div><div style="background:#a9ad72">바랜 풋감</div><div style="background:#2b2b2d;color:#fff">현무암 블랙</div><div style="background:#5d5b3c;color:#fff">카키 올리브</div><div style="background:#3f4d69;color:#fff">페이드 네이비</div><div style="background:#e2d8c3">오트밀</div></div>
+  <p style="margin-top:26px"><b>말하는 순서:</b> 소재와 착용감, 일상 코디, 제주 이야기. 옷을 고를 때 품질과 편안함(각 36%)이 브랜드 이야기(14%)보다 앞섰습니다.</p>
+  <img class="pic" src="images/cloths.jpg" alt="진한 색부터 바랜 색까지 걸린 감물 천">
+</section>
+
+<section class="s oat" data-note="처음 온 손님은 5만 원 이하 소품으로 만나고, 대표 상품은 스웨트입니다. 자켓, 바지, 부츠는 설문에서 가격을 묻지 않아 추가 조사가 필요합니다.">
+  <h2>작은 소품으로 만나, 오래 입을 옷으로</h2>
+  <div class="fill g5 goods" style="gap:18px">
+    <figure><img src="images/goods.jpg" alt="비니, 반다나, 토트백"><h3>감물 소품</h3><p class="p">5만 원 이하</p><p>처음 사는 사람의 입문 상품</p></figure>
+    <figure><img src="images/sweat.jpg" alt="현무암 블랙 스웨트"><h3>피그먼트 스웨트</h3><p class="p">5~8만 원</p><p>갈 GAL의 대표 상품</p></figure>
+    <figure><img src="images/pants.jpg" alt="더블니 팬츠"><h3>더블니 팬츠</h3><p class="p">가격 조사 필요</p><p>출근복과 일상 코디</p></figure>
+    <figure><img src="images/jacket.jpg" alt="페이드 네이비 자켓"><h3>네이비 자켓</h3><p class="p">가격 조사 필요</p><p>브랜드의 멋을 보여 주는 옷</p></figure>
+    <figure><img src="images/boots.jpg" alt="감물 스웨이드 부츠"><h3>스웨이드 부츠</h3><p class="p">가격 조사 필요</p><p>신을수록 깊어지는 색</p></figure>
+  </div>
+</section>
+
+<section class="s" style="padding:0;display:none" data-note="일상에서 입는 모습입니다. 귤밭에서도, 바닷가에서도, 출근길에도 입을 수 있는 옷을 지향합니다.">
+  <div class="g2" style="gap:0;height:100%">
+    <img src="images/look-field.jpg" alt="귤밭에서 감물 오버올을 입은 모습" style="height:720px;object-position:50% 18%"><img src="images/look-sea.jpg" alt="바닷가에서 네이비 자켓을 입은 모습" style="height:720px;object-position:50% 20%"></div>
+  <div style="position:absolute;inset:auto 0 0;padding:150px 76px 48px;color:#fff;background:linear-gradient(transparent,rgba(30,16,8,.92))"><h2>귤밭에서도, 바닷가에서도, 출근길에도</h2></div>
+</section>
+
+<section class="s stone" data-note="갈 하우스는 제주 돌집을 고친 매장입니다. 설문에서 80퍼센트가 옷 구매 말고 다른 경험도 원해서, 염색 공방을 앞쪽에 두고 비중을 키웠습니다.">
+  <h2>매장 자체가 바래는 시간을 보여 준다</h2>
+  <p class="lead">제주 돌집을 고친 매장, 갈 하우스. 80%가 옷 구매 말고도 해 보고 싶은 경험이 있다고 답했습니다.</p>
+  <div class="fill g2" style="grid-template-columns:1.35fr 1fr;gap:40px">
+    <img src="images/shop.jpg" alt="감물 천과 작업복이 걸린 갈 하우스 내부">
+    <ul style="display:flex;flex-direction:column;justify-content:space-between;font-size:20px;line-height:1.4">
+      <li><h3 style="color:var(--pale)">돌담 입구</h3>체험 손님을 맞는 안내 자리</li>
+      <li><h3 style="color:var(--pale)">페이드 월</h3>새 옷과 1년 입은 옷을 나란히</li>
+      <li><h3 style="color:var(--pale)">감물 염색 공방</h3>비중을 키운 예약제 체험</li>
+      <li><h3 style="color:var(--pale)">워크웨어 존</h3>계절 한정 옷과 지역 협업 소품</li>
+      <li><h3 style="color:var(--pale)">수선 바</h3>수선과 재염색을 맡기는 곳</li></ul>
+  </div>
+</section>
+
+<section class="s oat" data-note="기능 후보 10개를 세 단계로 나눴습니다. 이하린 그룹의 절반 이상이 원하는지를 첫 번째 기준으로 봤습니다.">
+  <h2>기능 10개 중, 하린에게 꼭 필요한 4개부터</h2>
+  <div class="fill g3" style="grid-template-columns:1.35fr 1fr 1fr">
+    <div class="card" style="background:var(--gam);color:#fff"><h3 style="font-size:36px">꼭 필요</h3>
+      <ul style="margin-top:14px"><li><b>감물염색 체험 온라인 예약</b><br>하린 그룹 55%가 원함</li><li><b>5만 원 이하 입문 소품</b><br>55%가 5만 원 미만까지만</li><li><b>색 변화 미리보기</b><br>59%가 바래는 멋을 좋아함</li><li><b>계절 한정 출시 알림</b><br>55%가 다시 올 이유로 꼽음</li></ul></div>
+    <div class="card"><h3 style="font-size:36px">있으면 좋음</h3><ul style="margin-top:14px"><li>수선·재염색 멤버십</li><li>소재·착용감·가격 한눈에 보기</li><li>일상 코디 제안</li></ul></div>
+    <div class="card" style="background:#ddd2bf"><h3 style="font-size:36px">나중에</h3><ul style="margin-top:14px"><li>페이드 카드와 1년 기록</li><li>지역 협업 소품 소개</li><li>페이드 아카이브</li></ul></div>
+  </div>
+</section>
+
+<section class="s oat" style="padding-top:44px" data-note="물들인 천을 햇빛에 너는 모습으로 메뉴 구조를 그렸습니다. 처음 알아볼 때부터 다시 올 때까지, 쓰는 순서대로 색이 바랩니다.">
+  <div class="top"><h2>메뉴는 쓰는 순서대로, 빨랫줄처럼</h2><div class="key"><span><i></i>꼭 필요</span><span><i style="border-style:dashed"></i>있으면 좋음</span><span class="new">새로 추가</span></div></div>
+  <div class="bar"><b>홈</b><i></i><b>내 정보 <small>예약·알림·수선 확인</small></b></div>
+  <div class="line g5" style="gap:18px">
+    <div class="cloth" style="background:#5c3d28;color:#fff">처음 알아볼 때<h3>바래는 옷</h3><div>색 변화 미리보기</div></div>
+    <div class="cloth" style="background:#7d5a3f;color:#fff">여행 2주 전<h3>염색 체험</h3><div>온라인 예약</div><div>비 오는 날 안내 <span class="new">새로 추가</span></div></div>
+    <div class="cloth" style="background:#8c6845;color:#fff">매장에 들르기 전<h3>갈 하우스</h3><span class="new">새로 추가</span><div>매장 안내, 예약 없이 둘러보기</div><div class="maybe">수선 맡기기</div></div>
+    <div class="cloth" style="background:#c8a67c">여행 중<h3>옷과 소품</h3><div>5만 원 이하 입문 소품</div><div>3만 원 이하만 보기 <span class="new">새로 추가</span></div><div class="maybe">소재·가격, 일상 코디</div></div>
+    <div class="cloth" style="background:#e2d4bb">계절이 바뀔 때<h3>다시 만나기</h3><div>계절 한정 출시 알림</div><div class="maybe">수선·재염색 멤버십</div></div>
+  </div>
+</section>
+
+<section class="s oat" style="padding-top:48px" data-note="하린이 여행 2주 전 밤에 예약을 마치는 길입니다. 빨간 세 곳이 헤맬 만한 지점입니다. 실제 사용자가 아니라 흐름을 보고 예상한 지점입니다.">
+  <div class="top"><h2>하린이 예약을 마칠 때까지, 헤맬 곳은 세 군데</h2></div>
+  <div class="key" style="margin-top:12px"><span>여행 2주 전 밤, 집 침대에서 휴대폰으로</span><span><i style="background:#7d5a3f;border:0"></i>선택 지점</span><span><i style="border-color:var(--red)"></i>헤맬 만한 곳</span></div>
+  <div class="fill g4 flow" style="margin-top:28px">
+    <div class="step"><div class="n">1. 갈 GAL을 연다</div><p>“제주 가면 감물염색 해 보고 싶은데”</p></div>
+    <div class="step"><div class="n">2. 첫 화면</div><p>매장 사진과 두 버튼을 만난다</p></div>
+    <div class="step"><div class="n ask">3. 바로 예약할까?</div><p>아직이면 둘러본 뒤 예약으로 돌아온다</p></div>
+    <div class="step"><div class="n bad">4. 염색 체험 소개</div><p class="r">얼마이고, 얼마나 걸리지?</p><p style="margin-top:2px">맨 위에 체험비와 시간 두기</p></div>
+    <div class="step"><div class="n bad">5. 예약 정보 고르기</div><p class="r">이 날 자리가 있나?</p><p style="margin-top:2px">마감된 날짜는 흐리게 표시하기</p></div>
+    <div class="step"><div class="n ask">6. 원하는 시간에<br>자리가 있나?</div><p>없으면 5번으로 돌아가 다시 고른다</p></div>
+    <div class="step"><div class="n bad">7. 예약 버튼 누르기</div><p class="r">예약이 된 건가?</p><p style="margin-top:2px">‘예약 완료’ 화면 보여 주기</p></div>
+    <div class="step"><div class="n">8. 내 정보에서 확인</div><p>날짜와 시간을 다시 보고 마친다</p></div>
+  </div>
+</section>
+
+<section class="s oat" data-note="같은 흐름도를 다른 세 사람이 따라가게 해 봤습니다. 막히는 곳이 모두 달랐고, 그 결과로 갈 하우스 메뉴를 새로 넣었습니다.">
+  <h2>다른 세 사람은 다른 곳에서 막혔다</h2>
+  <p class="lead">같은 흐름도를 따라가 보고 필요한 메뉴를 더했습니다.</p>
+  <div class="three" style="margin-top:30px">
+    <div><h3>오지훈</h3>일정에 넣을 짧은 체험을 찾는다</div><div class="stop"><h3>염색 체험 소개에서 막힘</h3>걸리는 시간과 비 오는 날을 알 수 없다</div><div class="open"><h3>비 오는 날 안내</h3>걸리는 시간과 나란히 보여 준다</div>
+    <div><h3>고미정</h3>해진 바지 밑단을 맡기려 한다</div><div class="stop"><h3>첫 화면에서 막힘</h3>수선을 맡길 길이 아예 없다</div><div class="open"><h3>수선 맡기기</h3>맡긴 뒤 내 정보에서 진행을 확인한다</div>
+    <div><h3>최민석</h3>일행을 기다리며 편하게 구경한다</div><div class="stop"><h3>둘러보기에서 막힘</h3>다음 길이 체험 예약뿐이라 부담스럽다</div><div class="open"><h3>예약 없이 둘러보기</h3>3만 원 이하만 보기로 이어진다</div>
+  </div>
+</section>
+
+<section class="s white" data-note="처음 만들 화면은 다섯 개입니다. 꼭 필요한 기능 네 개가 모두 들어가고, 앞에서 본 빨간 세 곳도 이 화면들에서 풀었습니다.">
+  <h2>처음 만들 화면은 다섯 개</h2>
+  <p class="lead">홈, 예약, 예약 완료, 내 정보가 중심 흐름입니다. 꼭 필요한 기능 4개가 모두 들어갑니다.</p>
+  <ol class="fill g5 path five" style="gap:14px">
+    <li style="background:#5c3d28;color:#fff"><b>1. 홈</b>갈 길을 고른다<span style="margin-top:18px">매장 사진, 색 변화 미리보기, 매장 안내</span><span style="margin-top:auto">다음: 2, 4</span></li>
+    <li style="background:#7d5a3f;color:#fff"><b>2. 염색 체험 예약</b>날짜와 시간을 고른다<span style="margin-top:18px">체험비, 걸리는 시간, 남은 자리, 예약하기</span><span style="margin-top:auto">다음: 3</span></li>
+    <li style="background:#8c6845;color:#fff"><b>3. 예약 완료</b>예약됐다고 확실히 안다<span style="margin-top:18px">예약 내용, 오시는 길, 준비물</span><span style="margin-top:auto">다음: 5, 4</span></li>
+    <li style="background:#c8a67c"><b>4. 옷과 소품</b>부담 없는 소품을 찾는다<span style="margin-top:18px">5만 원 이하 소품, 계절 한정 알림</span><span style="margin-top:auto">다음: 2, 5</span></li>
+    <li style="background:#e2d4bb"><b>5. 내 정보</b>예약과 알림을 관리한다<span style="margin-top:18px">바꾸기, 취소, 알림 켜기·끄기</span><span style="margin-top:auto">다음: 2, 1</span></li>
+  </ol>
+</section>
+
+<section class="s deep half" data-note="옷을 산 뒤에도 이어지는 캠페인입니다. 예약, 구매, 계절, 1년 뒤까지 네 번 만나며 다시 제주로 초대합니다.">
+  <h2>옷이 바래는 동안<br>계속 이어지는 사이</h2>
+  <p class="lead">바래는 기록 캠페인</p>
+  <ul style="display:grid;gap:17px;margin-top:28px">
+    <li><h3 style="color:var(--pale)">오기 전</h3>염색 체험 짧은 영상과 예약 안내</li>
+    <li><h3 style="color:var(--pale)">살 때</h3>관리법을 담은 페이드 카드와 멤버십 등록</li>
+    <li><h3 style="color:var(--pale)">계절마다</h3>한정 컬렉션 알림과 바래는 옷 사진 기록</li>
+    <li><h3 style="color:var(--pale)">1년 뒤</h3>수선과 재염색 혜택으로 다시 초대</li></ul>
+  <img class="pic" src="images/archive.jpg" alt="바랜 옷과 사진이 걸린 벽">
+</section>
+
+<section class="s white" data-note="Claude로 조사와 기획을, Gemini로 이미지를 만들었습니다. 방향을 고르고 결정하는 일은 사람이 했습니다.">
+  <h2>AI와 함께 만들고, 결정은 사람이 했다</h2>
+  <div class="fill g3">
+    <div class="card" style="background:var(--oat)"><h3>Claude</h3><ul style="margin-top:12px"><li>주제와 방향 비교, 이름 짓기</li><li>설문 문항과 가상 응답 50건</li><li>결과 분석과 기획서 반영</li><li>페르소나, 기능, 구조도, 흐름도</li><li>발표 자료</li></ul></div>
+    <div class="card" style="background:var(--oat)"><h3>Gemini</h3><ul style="margin-top:12px"><li>자켓, 스웨트, 부츠, 소품 이미지</li><li>갈 하우스 매장 이미지</li><li>옷을 입은 모습 이미지</li></ul><p style="margin-top:26px">이 발표의 사진은 모두 AI로 만든 이미지입니다.</p></div>
+    <div class="card" style="background:var(--gam);color:#fff"><h3>사람이 정한 것</h3><ul style="margin-top:12px"><li>갈옷이라는 주제</li><li>핵심 페르소나 이하린</li><li>여러 안 중 빨랫줄 구성</li><li>매장을 앞세우는 방향</li></ul></div>
+  </div>
+</section>
+
+<section class="s oat" data-note="가장 급한 일은 실제 고객에게 다시 묻는 것입니다. 체험비와 걸리는 시간, 비 오는 날 방법도 정해야 예약 화면을 완성할 수 있습니다.">
+  <h2>다음은 실제 고객에게 묻는 일</h2>
+  <div class="fill g3">
+    <div class="card" style="background:var(--gam);color:#fff"><h3>확인할 것</h3><ul style="margin-top:12px"><li>실제 고객 조사로 가상 응답 다시 확인</li><li>자켓, 바지, 부츠 가격 조사</li><li>한두 명에게 예약 흐름을 따라가 보게 하기</li></ul></div>
+    <div class="card"><h3>정할 것</h3><ul style="margin-top:12px"><li>체험비와 걸리는 시간</li><li>체험 시간표와 받을 인원</li><li>비 오는 날 체험 방법</li><li>매장 위치와 여는 시간</li></ul></div>
+    <div class="card"><h3>만들 것</h3><ul style="margin-top:12px"><li>처음 만들 화면 5개</li><li>수선 맡기기</li><li>브랜드북과 홍보 자료</li><li>매장 배치도</li></ul></div>
+  </div>
+</section>
+
+<section class="s shade end" data-note="갈 GAL은 제주를 기억하게 하고, 다시 찾게 하는 옷입니다. 들어 주셔서 고맙습니다.">
+  <img class="bg" src="images/archive.jpg" alt="진한 색부터 바랜 색까지 걸린 감물 옷">
+  <h2 style="font-size:84px">제주를 기억하고,<br>다시 찾게 하는 옷</h2>
+  <p style="margin-top:20px;font-size:29px">고맙습니다. 갈 GAL이었습니다.</p>
+</section>
+
+</main>
+<div id="note" hidden></div>
+<div id="ui"><button id="nb" type="button" title="발표 대본 (N)">대본</button><button id="fb" type="button" title="전체 화면 (F)">전체 화면</button><button id="pb" type="button" aria-label="이전 장">←</button><output id="no" aria-live="polite"></output><button id="xb" type="button" aria-label="다음 장">→</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('.s')];let at=0;
+S.forEach(s=>s.style.removeProperty('display'));
+const go=n=>{at=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle('on',i===at));$('no').textContent=`${at+1} / ${S.length}`;$('note').textContent=S[at].dataset.note;try{history.replaceState(null,'','#'+(at+1))}catch{}};
+const fit=()=>{const k=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform=`scale(${k}) translate(-50%,-50%)`};
+const note=()=>{$('note').hidden=!$('note').hidden},full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+addEventListener('resize',fit);fit();
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if((k===' '||k==='Enter')&&e.target.closest?.('button'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(at+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();go(at-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+  else if(e.code==='KeyN')note();else if(e.code==='KeyF')full()});
+$('pb').onclick=()=>go(at-1);$('xb').onclick=()=>go(at+1);$('nb').onclick=note;$('fb').onclick=full;
+let t;const wake=()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),2500)};addEventListener('mousemove',wake);wake();
+let x=null;addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(at+(d<0?1:-1));x=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+}
+</script>
+</body>
+</html>
