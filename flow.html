@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈 GAL 메뉴와 이용 흐름</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f3eee3; --ink: #2e2924; --sub: #5f5449; --rope: #57493c; --paper: #fffaf0;
+    --c1: #5c3d28; --c2: #7d5a3f; --c3: #c09d73; --c4: #dfd0b6; --stone: #45423f; --wall: 14px;
+    --serif: "Gowun Batang", "Nanum Myeongjo", "Batang", serif;
+    --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); line-height: 1.6; word-break: keep-all; }
+  main { max-width: 1360px; margin: 0 auto; padding: 40px 28px 56px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.3; }
+  h1 { margin: 0; font-size: 34px; }
+  header p { margin: 6px 0 0; color: var(--sub); }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .key li { display: flex; align-items: center; gap: 8px; }
+  .key i { width: 30px; height: 18px; border: 2px solid var(--ink); border-radius: 3px; }
+  .key .maybe { border-style: dashed; }
+
+  .plans { margin-top: 36px; }
+  .plan { display: flex; flex-direction: column; min-width: 0; }
+
+  /* 기능 조각 (공통) */
+  .when { font-size: 14px; }
+  .patch { padding: 12px 13px; border: 2px solid currentColor; border-radius: 4px; }
+  .patch + .patch { margin-top: 10px; }
+  .patch h4 { margin: 0; font-size: 15px; line-height: 1.45; }
+  .patch ul { margin: 7px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .patch li { padding: 4px 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .patch.maybe { border-style: dashed; }
+  .patch.maybe h4 { font-weight: 500; }
+  .patch.maybe p { margin: 3px 0 0; font-size: 14px; }
+
+  /* 빨랫줄 */
+  .home { width: max-content; max-width: 100%; margin: 0 auto; padding: 12px 22px 12px 14px; display: flex; align-items: center; gap: 14px; background: var(--paper); border: 2px solid var(--rope); border-radius: 6px; }
+  .seal { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: var(--c1); color: var(--paper); border-radius: 6px; font-family: var(--serif); font-size: 27px; font-weight: 700; line-height: 1; }
+  .home h3 { margin: 0; font-size: 20px; }
+  .home p { margin: 1px 0 0; font-size: 14px; color: var(--sub); }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; }
+  .top .home { grid-column: 2; }
+  .mine { position: relative; justify-self: start; margin-left: 40px; padding: 10px 16px; background: var(--paper); border: 2px solid var(--rope); border-radius: 6px; }
+  .mine::before { content: ""; position: absolute; left: -42px; top: 50%; width: 40px; height: 3px; background: var(--rope); }
+  .mine h3 { margin: 0; font-size: 17px; }
+  .mine p { margin: 0; font-size: 14px; color: var(--sub); }
+  .drop { width: 3px; height: 28px; margin: 0 auto; background: var(--rope); }
+  .cloths { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 42px 24px; margin: 0; padding: 0 12px; list-style: none; }
+  .cloth { position: relative; margin-top: 14px; padding: 28px 16px 20px; border-radius: 2px 2px 5px 5px; box-shadow: inset 0 0 0 5px rgba(255,255,255,.13), 0 10px 22px rgba(70,48,28,.17); }
+  .cloth .when::before { content: ""; position: absolute; top: -14px; left: -12px; right: -12px; height: 4px; background: var(--rope); }
+  .cloth::before, .cloth::after { content: ""; position: absolute; z-index: 1; top: -22px; width: 11px; height: 34px; background: #e3bd84; border: 1.5px solid var(--rope); border-radius: 3px; }
+  .cloth::before { left: 20px; } .cloth::after { right: 20px; }
+  .cloth:nth-child(1) { background: linear-gradient(#54361f, var(--c1) 55%, #69472f); color: var(--paper); }
+  .cloth:nth-child(2) { background: linear-gradient(#755238, var(--c2) 60%, #835f44); color: var(--paper); }
+  .cloth:nth-child(3) { background: linear-gradient(#86623f, #8c6845 60%, #93704c); color: #fff; }
+  .cloth:nth-child(4) { background: linear-gradient(#b8936a, var(--c3) 55%, #cdae87); }
+  .cloth:nth-child(5) { background: linear-gradient(#d8c6a8, var(--c4) 55%, #e8dcc6); }
+  .cloth h3 { margin: 2px 0 14px; font-size: 23px; }
+
+  /* 이용 흐름도 */
+  .flow { --red: #c3261b; margin-top: 72px; padding-top: 48px; border-top: 3px solid var(--rope); }
+  .flow h2 { margin: 0; font-size: 30px; }
+  .flow .key .ask { background: var(--c2); border: 0; border-radius: 0; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+  .flow .key .bad { border-color: var(--red); background: #fdeae6; }
+  .road { display: grid; grid-template-columns: minmax(0, 250px) 76px minmax(0, 350px) 44px minmax(0, 1fr); row-gap: 48px; max-width: 1160px; margin: 34px auto 0; }
+  .road h3 { margin: 0; font-size: 19px; } .road p { margin: 4px 0 0; font-size: 15px; }
+  .mid { position: relative; grid-column: 3; display: flex; flex-direction: column; justify-content: center; padding: 16px 20px; background: var(--paper); border: 2px solid var(--rope); border-radius: 8px; text-align: center; }
+  .mid.end { background: var(--c1); border-color: var(--c1); border-radius: 40px; color: var(--paper); }
+  .mid.bad { border: 3px solid var(--red); }
+  .mid.ask { padding: 24px 52px; border: 0; border-radius: 0; background: none; color: var(--paper); }
+  .mid.ask::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c2); clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%); }
+  .road { isolation: isolate; }
+  .in { position: absolute; left: 50%; bottom: 100%; width: 3px; height: 43px; margin-left: -1.5px; background: var(--rope); }
+  .mid:not(.ask) > .in { margin-bottom: 5px; height: 41px; }
+  .in::after { content: ""; position: absolute; left: -5.5px; bottom: -3px; border: 7px solid transparent; border-top: 10px solid var(--rope); border-bottom: 0; }
+  .in b { font-style: normal; position: absolute; left: 14px; top: 6px; color: var(--ink); font-size: 15px; white-space: nowrap; }
+  .side { grid-column: 1; display: flex; flex-direction: column; justify-content: center; padding: 16px 18px; background: #e6dac3; border: 2px solid var(--rope); border-radius: 8px; }
+  .link { position: relative; grid-column: 2; align-self: center; height: 3px; margin: 0 4px; background: var(--rope); }
+  .link::after { content: ""; position: absolute; top: -5.5px; border: 7px solid transparent; }
+  .link.left::after { left: -2px; border-right: 10px solid var(--rope); border-left: 0; }
+  .link.right::after { right: -2px; border-left: 10px solid var(--rope); border-right: 0; }
+  .link b { position: absolute; left: 0; right: 0; bottom: 8px; font-size: 15px; text-align: center; }
+  .warn { position: relative; grid-column: 5; align-self: center; padding: 14px 18px; background: #fdeae6; border: 2px solid var(--red); border-radius: 8px; }
+  .warn::before { content: ""; position: absolute; right: 100%; top: 50%; width: 46px; border-top: 3px dashed var(--red); }
+  .warn h3 { color: #a51c12; }
+  .new { display: inline-block; padding: 1px 8px; background: #c9da70; color: #2a2a12; border-radius: 3px; font: 700 13px/1.6 var(--sans); white-space: nowrap; vertical-align: middle; }
+  .others { max-width: 1160px; margin: 72px auto 0; }
+  .others ol { margin: 22px 0 0; padding: 0; list-style: none; }
+  .others li { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.1fr) 44px minmax(0, 1.1fr); margin-top: 18px; }
+  .others h3 { margin: 0; font-size: 19px; } .others p { margin: 4px 0 0; font-size: 15px; }
+  .others .box { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 14px 18px; background: var(--paper); border: 2px solid var(--rope); border-radius: 8px; }
+  .others .stop { background: #fdeae6; border-color: var(--red); } .others .stop h3 { color: #a51c12; }
+  .others .open { background: #eef3cf; border-color: #66752a; }
+  .others .link { grid-column: auto; }
+  @media (max-width: 1180px) { .cloths { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1020px) {
+    .cloths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .top { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .top .home { grid-column: 1; }
+    .mine { justify-self: center; order: -1; margin: 0 0 20px; text-align: center; }
+    .mine::before { left: 50%; top: 100%; width: 3px; height: 22px; }
+  }
+  @media (max-width: 600px) {
+    main { padding: 28px 16px 40px; }
+    h1 { font-size: 27px; }
+    .home { width: 100%; }
+    .cloths { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .road { display: block; max-width: 520px; }
+    .others { max-width: 520px; } .others li { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 34px; }
+    .mid { margin-top: 48px; } .road > .mid:first-child { margin-top: 0; }
+    .link { display: none; }
+    .side, .warn { margin: 12px 0 0 28px; }
+    .side::before { content: attr(data-m); font-weight: 700; font-size: 15px; }
+    .warn::before { right: auto; left: 22px; top: auto; bottom: 100%; width: 0; height: 12px; border-top: 0; border-left: 3px dashed var(--red); }
+    .mid.ask { padding: 22px 44px; }
+  }
+  @media print { @page { size: A4 landscape; margin: 8mm; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } main { padding: 0; } .cloths { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } .cloth { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>갈 GAL 메뉴 구조도</h1>
+      <p>알아보고, 물들이고, 고르고, 다시 만나는 순서</p>
+    </div>
+    <ul class="key">
+      <li><i></i>꼭 필요</li>
+      <li><i class="maybe"></i>있으면 좋음</li>
+      <li><em class="new">새로 추가</em></li>
+    </ul>
+  </header>
+
+  <div class="plans">
+    <section class="plan" id="plan">
+      <div class="top">
+      <div class="home">
+        <div class="seal" aria-hidden="true">갈</div>
+        <div><h3>홈</h3><p>색 변화 사진을 보여 주고 ‘체험 예약’으로 연결</p></div>
+      </div>
+      <div class="mine"><h3>내 정보</h3><p>내 예약 확인 · 알림 관리</p><p>수선 진행 확인 <em class="new">새로 추가</em></p></div>
+      </div>
+      <div class="drop"></div>
+      <ol class="cloths">
+        <li class="cloth">
+          <div class="when">① 처음 알아볼 때</div>
+          <h3>바래는 옷</h3>
+          <div class="patch"><h4>색 변화 미리보기</h4><ul><li>새 옷과 1년 뒤 비교</li><li>옷 종류별로 보기</li><li>감물염색 이야기</li></ul></div>
+        </li>
+        <li class="cloth">
+          <div class="when">② 여행 2주 전, 집에서</div>
+          <h3>염색 체험</h3>
+          <div class="patch"><h4>감물염색 체험 온라인 예약</h4><ul><li>체험 소개와 걸리는 시간</li><li>날짜·시간 고르기</li><li>비 오는 날 안내 <em class="new">새로 추가</em></li></ul></div>
+        </li>
+        <li class="cloth">
+          <div class="when">③ 매장에 들르기 전에</div>
+          <h3>갈 하우스 <em class="new">새로 추가</em></h3>
+          <div class="patch"><h4>매장 안내</h4><ul><li>오시는 길과 여는 시간</li><li>예약 없이 둘러보기</li></ul></div>
+          <div class="patch maybe"><h4>수선 맡기기</h4><ul><li>맡길 옷과 날짜 고르기</li><li>수선비 보기</li></ul></div>
+        </li>
+        <li class="cloth">
+          <div class="when">④ 여행 중, 갈 하우스에서</div>
+          <h3>옷과 소품</h3>
+          <div class="patch"><h4>5만 원 이하 입문 소품 모아보기</h4><ul><li>손수건·반다나</li><li>토트백·비니</li><li>3만 원 이하만 보기 <em class="new">새로 추가</em></li></ul></div>
+          <div class="patch maybe"><h4>소재·착용감·가격 한눈에 보기</h4></div>
+          <div class="patch maybe"><h4>일상 코디 제안</h4></div>
+        </li>
+        <li class="cloth">
+          <div class="when">⑤ 계절이 바뀔 때, 퇴근길에</div>
+          <h3>다시 만나기</h3>
+          <div class="patch"><h4>계절 한정 컬렉션 출시 알림</h4><ul><li>이번 계절 한정 제품</li><li>알림 신청</li></ul></div>
+          <div class="patch maybe"><h4>수선·재염색 멤버십</h4><p>수선 접수, 1년 뒤 혜택</p></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+  <section class="flow" id="flow">
+    <header>
+      <div>
+        <h2>염색 체험 예약 이용 흐름도</h2>
+        <p>여행 2주 전 밤, 하린이 집 침대에서 휴대폰으로 갈 GAL을 열어 예약을 마칠 때까지</p>
+      </div>
+      <ul class="key">
+        <li><i></i>화면</li>
+        <li><i class="ask"></i>선택 지점</li>
+        <li><i class="bad"></i>헤맬 만한 곳</li>
+      </ul>
+    </header>
+
+    <div class="road">
+      <div class="mid end" style="grid-row:1"><h3>갈 GAL을 연다</h3><p>“제주 가면 감물염색 해 보고 싶은데”</p></div>
+
+      <div class="mid" style="grid-row:2"><i class="in"></i><h3>첫 화면</h3><p>돌집 매장 사진을 보고 두 버튼을 만난다</p></div>
+
+      <div class="mid ask" style="grid-row:3"><i class="in"></i><h3>바로 예약할까?</h3></div>
+      <div class="link left" style="grid-row:3"><b>아직</b></div>
+      <div class="side" data-m="아직이면" style="grid-row:3 / span 2"><h3>둘러보기</h3><p>‘바래는 옷’에서 색 변화를 보고 ‘갈 하우스’ 매장을 구경한 뒤, ‘체험 예약하고 가기’를 누른다</p></div>
+      <div class="link right" style="grid-row:4"></div>
+
+      <div class="mid bad" style="grid-row:4"><i class="in"><b>네</b></i><h3>염색 체험 소개</h3><p>물들이는 과정 4단계를 읽는다</p></div>
+      <div class="warn" style="grid-row:4"><h3>얼마이고, 얼마나 걸리지?</h3><p>체험비와 걸리는 시간이 없어 망설이다 나갈 수 있다. 휴대폰에서는 예약 칸도 설명 아래에 있어 지나치기 쉽다.</p><p><b>고칠 점:</b> 맨 위에 체험비, 시간, ‘날짜 고르기’ 버튼 두기</p></div>
+
+      <div class="mid bad" style="grid-row:5"><i class="in"></i><h3>예약 정보 고르기</h3><p>손수건·토트백, 날짜, 시간, 인원</p></div>
+      <div class="warn" style="grid-row:5"><h3>이 날 자리가 있나?</h3><p>남은 자리가 보이지 않아 날짜를 하나씩 눌러 보게 된다.</p><p><b>고칠 점:</b> 마감된 날짜와 시간은 처음부터 흐리게 표시하기</p></div>
+
+      <div class="mid ask" style="grid-row:6"><i class="in"></i><h3>원하는 시간에<br>자리가 있나?</h3></div>
+      <div class="link left" style="grid-row:6"><b>없음</b></div>
+      <div class="side" data-m="없으면 다시 위로" style="grid-row:5 / span 2"><h3>다른 날짜·시간 찾기</h3><p>예약 정보 고르기로 돌아가 다시 고른다</p></div>
+      <div class="link right" style="grid-row:5"></div>
+
+      <div class="mid bad" style="grid-row:7"><i class="in"><b>있음</b></i><h3>예약 버튼 누르기</h3><p>버튼 아래에 안내 한 줄이 나온다</p></div>
+      <div class="warn" style="grid-row:7"><h3>예약이 된 건가?</h3><p>화면이 그대로라 끝났는지 몰라 버튼을 또 누를 수 있다.</p><p><b>고칠 점:</b> ‘예약 완료’ 화면에서 날짜, 시간, 준비물 보여 주기</p></div>
+
+      <div class="mid" style="grid-row:8"><i class="in"></i><h3>내 정보</h3><p>‘내 예약 확인’에서 날짜와 시간을 다시 본다</p></div>
+
+      <div class="mid end" style="grid-row:9"><i class="in"></i><h3>예약을 마쳤다</h3><p>이제 여행 날만 기다리면 된다</p></div>
+    </div>
+
+    <div class="others">
+      <h2>다른 손님은 어디서 막힐까</h2>
+      <ol>
+        <li><div class="box"><h3>오지훈, 34세</h3><p>점심시간에 연인과의 여행 일정에 넣을 짧은 체험을 찾는다</p></div><div class="link right"></div>
+          <div class="box stop"><h3>‘염색 체험 소개’에서 막힘</h3><p>일정에 맞는 길이인지, 비가 와도 할 수 있는지 알 수 없다</p></div><div class="link right"></div>
+          <div class="box open"><h3>염색 체험 › 비 오는 날 안내</h3><p>걸리는 시간과 나란히 보여 준다</p></div></li>
+        <li><div class="box"><h3>고미정, 47세</h3><p>책방 문을 열기 전, 해진 바지 밑단을 맡기려 한다</p></div><div class="link right"></div>
+          <div class="box stop"><h3>‘첫 화면’에서 막힘</h3><p>버튼이 체험 예약과 매장 둘러보기뿐이라 수선을 맡길 길이 없다</p></div><div class="link right"></div>
+          <div class="box open"><h3>갈 하우스 › 수선 맡기기</h3><p>맡긴 뒤에는 내 정보 › 수선 진행 확인에서 본다</p></div></li>
+        <li><div class="box"><h3>최민석, 37세</h3><p>일행이 체험하는 동안 혼자 편하게 둘러보려 한다</p></div><div class="link right"></div>
+          <div class="box stop"><h3>‘둘러보기’에서 막힘</h3><p>둘러본 뒤의 길이 체험 예약으로만 이어져 부담스럽다</p></div><div class="link right"></div>
+          <div class="box open"><h3>갈 하우스 › 예약 없이 둘러보기</h3><p>옷과 소품 › 3만 원 이하만 보기로 이어진다</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>

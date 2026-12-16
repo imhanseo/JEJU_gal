@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈 GAL 제주 감물 워크웨어</title>
+<meta name="description" content="제주에서 물들이고, 입을수록 바래는 빈티지 워크웨어 갈 GAL. 돌집 매장 갈 하우스에서 감물염색을 체험해 보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--oat:#ece5d6;--white:#fffdf8;--ink:#231d18;--sub:#5b5046;--gam:#7a4226;--deep:#4a2716;--stone:#262422;--pale:#d9b48c;--green:#c3d46b;
+  --title:"Do Hyeon","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--oat);color:var(--ink);font:17px/1.65 var(--body);word-break:keep-all;overflow-x:clip}
+img{display:block;width:100%;max-width:100%;object-fit:cover}
+h1,h2,h3{margin:0;font-family:var(--title);font-weight:400;line-height:1.14}
+h2{font-size:clamp(34px,4.6vw,54px)}
+h3{font-size:25px}
+p{margin:0}
+.band{padding:clamp(60px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.lead{max-width:34em;margin-top:16px}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:2px solid var(--green);border-radius:4px;background:var(--green);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:#d4e382}
+.btn.line{background:transparent;border-color:currentColor;color:inherit}
+.btn.line:hover{background:rgba(255,255,255,.14)}
+
+/* 상단 메뉴 */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 26px;padding:10px max(5vw,18px);background:var(--deep);color:var(--white)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:26px/1 var(--title);color:inherit;text-decoration:none}
+.logo b{display:grid;place-items:center;width:42px;height:42px;background:var(--white);color:var(--deep);border-radius:4px;font-weight:400}
+nav .menu{display:flex;gap:4px 24px}
+nav .menu a{padding:10px 0;color:inherit;text-decoration:none;font-weight:500}
+nav .menu a:hover{text-decoration:underline;text-underline-offset:6px}
+#mine-open{min-height:44px;padding:6px 16px;border:1.5px solid currentColor;border-radius:4px;background:none;color:inherit;font-weight:500;white-space:nowrap}
+
+/* 첫 화면 */
+.hero{position:relative;display:grid;align-items:end;min-height:min(86vh,820px);background:var(--deep);color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;z-index:-2;height:100%;object-position:50% 45%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 22%,rgba(38,20,10,.88) 88%)}
+.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px 48px;align-items:end}
+.hero .band{padding-block:150px 46px}
+h1{font-size:clamp(46px,7.6vw,98px);line-height:1.02}
+.hero p{margin-top:14px;font-size:clamp(17px,1.7vw,21px);max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+
+/* 바래는 옷 */
+.fade{background:var(--white)}
+.fade .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,6vw,88px);align-items:center}
+.fade svg{display:block;width:100%;height:auto;max-height:720px;isolation:isolate}
+#stage{margin-top:36px;font:clamp(42px,5vw,62px)/1.1 var(--title);color:var(--gam)}
+#say{min-height:3.4em;margin-top:8px}
+#time{display:block;width:100%;height:44px;margin:18px 0 0;accent-color:var(--gam);cursor:grab}
+.marks{display:flex;justify-content:space-between;color:var(--sub);font-size:15px}
+.hint{margin-top:22px;font-size:14px;color:var(--sub)}
+
+/* 갈 하우스 */
+.house{background:var(--stone);color:var(--white)}
+.house .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) 340px;margin-top:38px;background:#34312e}
+.tour figure{position:relative;margin:0;overflow:hidden}
+.tour img{height:100%;aspect-ratio:16/10}
+[hidden]{display:none!important}
+.rooms{display:flex;flex-direction:column}
+.rooms button{flex:1;padding:14px 22px;border:0;border-bottom:1px solid #4d4843;background:none;color:inherit;text-align:left}
+.rooms button:last-child{border:0}
+.rooms b{display:block;font:24px/1.3 var(--title)}
+.rooms span{display:none;font-size:16px;line-height:1.55}
+.rooms button:hover{background:#413d39}
+.rooms [aria-pressed=true]{background:var(--pale)!important;color:var(--ink)}
+.rooms [aria-pressed=true] span{display:block;margin-top:4px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:48px}
+.why h3{font-size:30px;color:var(--pale)}
+.why p{margin-top:8px}
+
+/* 염색 체험 */
+.dye{background:var(--gam);color:#fff}
+.dye .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(34px,6vw,84px);align-items:start}
+.steps{margin:34px 0 0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:center;padding:14px 0}
+.steps i{height:72px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.steps li:nth-child(1) i{background:#e8dcc1}.steps li:nth-child(2) i{background:#cf9c62}.steps li:nth-child(3) i{background:#a8602f}.steps li:nth-child(4) i{background:#54290f}
+form{padding:clamp(22px,3vw,38px);background:var(--white);color:var(--ink);border-radius:4px}
+fieldset{margin:24px 0 0;padding:0;border:0}
+legend,.lab{display:block;margin-bottom:8px;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
+.pick label{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:50px;padding:6px;border:1.5px solid #a89a8a;border-radius:4px;text-align:center}
+.pick input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.pick input:focus-visible+span{outline:3px solid #2f6fd0;outline-offset:2px}
+#day{width:100%;min-height:50px;padding:8px 14px;border:1.5px solid #a89a8a;border-radius:4px;background:#fff;color:var(--ink)}
+form .btn{width:100%;margin-top:26px}
+.msg{margin-top:12px;font-weight:500}
+.msg:empty{display:none}
+
+/* 옷과 소품 */
+.first{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);margin-top:40px;background:var(--pale)}
+.first img{height:100%;max-height:600px}
+.first div{align-self:center;padding:clamp(26px,5vw,70px)}
+.price{margin-top:14px;font:clamp(38px,5vw,62px)/1.1 var(--title);color:var(--deep)}
+.first ul{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;padding:0;list-style:none;font-weight:500}
+.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px;margin-top:40px}
+.rack img{aspect-ratio:3/4}
+.rack h3{margin-top:16px}
+.rack p{margin-top:4px;color:var(--sub);font-size:16px}
+.rack strong{display:block;margin-top:6px}
+
+/* 입는 모습 */
+.look{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);color:#fff}
+.look figure{position:relative;margin:0}
+.look img{height:min(88vw,820px);object-position:50% 22%}
+.look figcaption{position:absolute;inset:auto 0 0;padding:90px max(5vw,18px) 30px;background:linear-gradient(transparent,rgba(30,16,8,.86))}
+.look b{display:block;font:clamp(26px,3.4vw,42px)/1.15 var(--title)}
+
+/* 다시 만나기 */
+.again .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.again .wide{grid-column:1/-1;margin-bottom:18px}
+.card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(26px,4vw,52px);border-radius:4px;color:#fff}
+.card h3{font-size:clamp(28px,3vw,38px)}
+.card p{margin:12px 0 28px}
+.card .btn,.card .soon{margin-top:auto}
+.season{background:#3e4a5c}.mend{background:#5d5b3c}
+.sw{display:flex;gap:10px;margin-bottom:26px}
+.sw i{width:54px;height:72px;border-radius:2px;border:1px solid rgba(255,255,255,.4)}
+.soon{font-weight:700}
+
+/* 방문 */
+.visit{position:relative;background:var(--stone);color:#fff;isolation:isolate;text-align:center}
+.visit>img{position:absolute;inset:0;z-index:-1;height:100%;opacity:.34}
+.visit .in{padding-block:30px}
+.visit p{margin:16px auto 30px;max-width:30em}
+.visit .go{justify-content:center}
+footer{padding:34px max(5vw,18px) 44px;background:#171513;color:#d8d0c4;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 50px;align-items:center}
+footer .logo{margin:0}
+footer p{flex:1 1 320px}
+
+/* 내 정보 */
+dialog{width:min(440px,calc(100vw - 32px));padding:30px;border:0;border-radius:4px;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:rgba(20,12,6,.66)}
+dialog h2{font-size:34px}
+dialog h3{margin-top:24px;font-size:22px}
+dialog .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+dialog .row button{min-height:44px;padding:4px 14px;border:1.5px solid #a89a8a;border-radius:4px;background:none;color:inherit}
+dialog .btn{width:100%;margin-top:28px}
+
+@media(max-width:980px){
+  nav{flex-wrap:wrap}
+  nav .menu{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  nav .menu a{flex:none;padding:6px 0 8px}
+  html{scroll-padding-top:120px}
+  .tour{grid-template-columns:minmax(0,1fr)}
+  .rack{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .hero .in,.fade .in,.dye .in,.first,.again .in{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:600px}
+  .hero>img{object-position:49% 50%}
+  .why{grid-template-columns:minmax(0,1fr)}
+  .go .btn{flex:1 1 150px;padding-inline:14px}
+  .tour img{aspect-ratio:4/3}
+  .first img{aspect-ratio:1}
+  nav .menu{gap:20px}
+}
+@media(max-width:480px){.look{grid-template-columns:minmax(0,1fr)}.look img{height:118vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="주 메뉴">
+  <a class="logo" href="#top"><b>갈</b>GAL</a>
+  <div class="menu">
+    <a href="#fade">바래는 옷</a><a href="#house">갈 하우스</a><a href="#dye">염색 체험</a><a href="#shop">옷과 소품</a><a href="#again">다시 만나기</a>
+  </div>
+  <button id="mine-open" type="button">내 정보</button>
+</nav>
+
+<header class="hero" id="top">
+  <img src="images/house.jpg" alt="감물 천 커튼이 걸린 제주 돌집 매장 갈 하우스와 귤나무">
+  <div class="band"><div class="in">
+    <div>
+      <h1>입을수록<br>제주색이 된다</h1>
+      <p>제주 감물로 물들이고, 햇빛과 시간에 바래는 빈티지 워크웨어. 돌집 매장 갈 하우스에서 만나요.</p>
+    </div>
+    <div class="go"><a class="btn" href="#dye">염색 체험 예약</a><a class="btn line" href="#house">매장 둘러보기</a></div>
+  </div></div>
+</header>
+
+<main>
+<section class="band fade" id="fade"><div class="in">
+  <svg viewBox="0 60 864 1010" role="img" aria-label="감물 후드티의 색이 시간이 지나며 옅어지는 모습">
+    <defs>
+      <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.5"/></filter>
+      <path id="cloth" d="M437 138C490 150 535 195 556 240L578 292 560 368C605 382 655 402 684 432 735 500 780 610 808 720 826 790 832 850 830 900L822 976 738 984 722 906 688 800 672 925 655 998C500 984 360 982 213 996L201 925 180 790 152 910 132 984 46 978 40 900C44 820 60 720 92 610 118 530 150 470 188 428 220 402 262 384 306 374L316 350 292 292C308 240 345 170 437 138Z"/>
+    </defs>
+    <image href="images/hoodie.jpg" width="864" height="1152"/>
+    <g filter="url(#soft)" style="mix-blend-mode:color"><use href="#cloth" fill="#a8683c" opacity=".7"/></g>
+    <g filter="url(#soft)" style="mix-blend-mode:multiply"><use id="dark" href="#cloth" fill="#8a5f48"/></g>
+    <g filter="url(#soft)" style="mix-blend-mode:screen"><use id="light" href="#cloth" fill="#7a5238" opacity="0"/></g>
+  </svg>
+  <div>
+    <h2>오늘 산 옷보다<br>1년 입은 옷이 멋있다</h2>
+    <p class="lead">막대를 움직여 감물 후드티가 바래는 모습을 보세요.</p>
+    <div id="stage" aria-live="polite">새 옷</div>
+    <p id="say"></p>
+    <input id="time" type="range" min="0" max="12" value="0" aria-label="입은 기간(개월)">
+    <div class="marks" aria-hidden="true"><span>새 옷</span><span>6개월</span><span>1년</span></div>
+    <p class="hint">색 변화를 보여 주는 예시예요. 실제 색은 입는 습관과 햇빛, 세탁에 따라 달라져요.</p>
+  </div>
+</div></section>
+
+<section class="band house" id="house"><div class="in">
+  <div class="head">
+    <div><h2>혼저 옵서예,<br>갈 하우스입니다</h2><p class="lead">제주 돌집을 고쳐 만든 갈의 매장이에요. 현무암 벽과 오래된 나무 사이에서 옷이 바래는 시간을 직접 볼 수 있어요.</p></div>
+    <a class="btn" href="#dye">체험 예약하고 가기</a>
+  </div>
+  <div class="tour">
+    <figure id="photos">
+      <img src="images/house.jpg" alt="갈 하우스 돌담 입구">
+      <img src="images/cloths.jpg" alt="갈 하우스 페이드 월" hidden>
+      <img src="images/counter.jpg" alt="갈 하우스 염색 공방과 수선 바" hidden>
+      <img src="images/shop.jpg" alt="갈 하우스 워크웨어 존" hidden>
+      <img src="images/archive.jpg" alt="갈 하우스 바랜 옷의 벽" hidden>
+    </figure>
+    <div class="rooms" id="rooms"></div>
+  </div>
+  <div class="why">
+    <div><h3>물들이고</h3><p>손수건이나 토트백을 감물로 직접 물들여 가져가요.</p></div>
+    <div><h3>입어 보고</h3><p>새 옷과 1년 입은 옷을 나란히 놓고 만져 보고 골라요.</p></div>
+    <div><h3>고쳐 입고</h3><p>수선 바에서 바지 밑단을 체인스티치로 손봐요.</p></div>
+  </div>
+</div></section>
+
+<section class="band dye" id="dye"><div class="in">
+  <div>
+    <h2>풋감 한 알이<br>옷 색이 되기까지</h2>
+    <p class="lead">갈옷은 제주 사람들이 밭일할 때 입던 감물 옷이에요. 그 방법 그대로 작은 소품을 물들여 봐요.</p>
+    <ol class="steps">
+      <li><i></i><div><h3>천 고르기</h3>손수건과 토트백 중에서 골라요.</div></li>
+      <li><i></i><div><h3>감물 들이기</h3>풋감 즙에 천을 담가 골고루 주물러요.</div></li>
+      <li><i></i><div><h3>햇빛에 널기</h3>제주 햇빛에 말리면 색이 올라와요.</div></li>
+      <li><i></i><div><h3>색 짙게 하기</h3>물을 적셔 말리기를 되풀이할수록 짙어져요.</div></li>
+    </ol>
+  </div>
+  <form id="book">
+    <h3>감물염색 체험 예약</h3>
+    <fieldset><legend>무엇을 물들일까요?</legend><div class="pick">
+      <label><input type="radio" name="item" value="감물 손수건" checked><span>손수건</span></label>
+      <label><input type="radio" name="item" value="캔버스 토트백"><span>토트백</span></label></div></fieldset>
+    <fieldset><label class="lab" for="day">언제 오세요?</label><input id="day" type="date" required></fieldset>
+    <fieldset><legend>몇 시가 좋아요?</legend><div class="pick">
+      <label><input type="radio" name="hour" value="오전 11시" checked><span>오전 11시</span></label>
+      <label><input type="radio" name="hour" value="오후 2시"><span>오후 2시</span></label>
+      <label><input type="radio" name="hour" value="오후 4시"><span>오후 4시</span></label></div></fieldset>
+    <fieldset><legend>몇 명이 오세요?</legend><div class="pick">
+      <label><input type="radio" name="people" value="1명" checked><span>1명</span></label>
+      <label><input type="radio" name="people" value="2명"><span>2명</span></label>
+      <label><input type="radio" name="people" value="3명"><span>3명</span></label>
+      <label><input type="radio" name="people" value="4명"><span>4명</span></label></div></fieldset>
+    <button class="btn">예약해 보기</button>
+    <p class="msg" id="booked" role="status"></p>
+    <p class="hint">매장 문을 열기 전 미리 보는 화면이라 실제로 예약되지는 않아요. 시간도 예시예요.</p>
+  </form>
+</div></section>
+
+<section class="band" id="shop"><div class="in">
+  <h2>처음이라면 작은 것부터</h2>
+  <div class="first">
+    <img src="images/goods.jpg" alt="감물로 물들인 비니, 반다나, 캔버스 토트백">
+    <div><h3>감물 입문 소품</h3><p class="price">5만 원 이하</p><p>날마다 쓰는 물건에 먼저 제주색을 들여 보세요.</p>
+      <ul><li>손수건</li><li>반다나</li><li>비니</li><li>캔버스 토트</li></ul></div>
+  </div>
+  <div class="rack">
+    <article><img src="images/sweat.jpg" alt="현무암 위에 놓인 블랙 스웨트"><h3>현무암 블랙 스웨트</h3><p>현무암을 닮은 색, 편하게 입는 대표 옷</p><strong>5~8만 원</strong></article>
+    <article><img src="images/jacket.jpg" alt="돌담에 걸린 페이드 네이비 자켓"><h3>페이드 네이비 자켓</h3><p>코듀로이 깃을 단 작업복 자켓</p><strong>가격 준비 중</strong></article>
+    <article><img src="images/pants.jpg" alt="나무 의자에 놓인 감물색 더블니 팬츠"><h3>더블니 페인터 팬츠</h3><p>무릎을 두 겹으로 덧댄 튼튼한 바지</p><strong>가격 준비 중</strong></article>
+    <article><img src="images/boots.jpg" alt="감물 스웨이드 워크 부츠"><h3>감물 스웨이드 부츠</h3><p>신을수록 색이 깊어지는 워크 부츠</p><strong>가격 준비 중</strong></article>
+  </div>
+</div></section>
+
+<section class="look" aria-label="갈을 입은 모습">
+  <figure><img src="images/look-field.jpg" alt="귤밭에서 감물 오버올과 카키 맨투맨을 입은 모습"><figcaption><b>귤밭에서도</b>감물 오버올, 카키 맨투맨</figcaption></figure>
+  <figure><img src="images/look-sea.jpg" alt="현무암 바닷가에서 네이비 자켓과 후드티를 입은 모습"><figcaption><b>바닷가에서도, 출근길에도</b>페이드 네이비 자켓, 블랙 후드티</figcaption></figure>
+</section>
+
+<section class="band again" id="again"><div class="in">
+  <div class="wide"><h2>계절이 바뀌면 또 만나요</h2></div>
+  <div class="card season"><div class="sw" aria-hidden="true"><i style="background:#2b2b2d"></i><i style="background:#6a6846"></i><i style="background:#4b5c7c"></i></div>
+    <h3>계절 한정 컬렉션</h3><p>현무암 블랙, 카키 올리브, 페이드 네이비. 계절마다 한정 색을 준비해요.</p><button class="btn" id="bell" type="button"></button></div>
+  <div class="card mend"><div class="sw" aria-hidden="true"><i style="background:#dcb98f"></i><i style="background:#a8673c"></i><i style="background:#54290f"></i></div>
+    <h3>수선·재염색 멤버십</h3><p>너무 바랬다면 다시 물들이면 돼요. 1년 입은 옷을 들고 오시면 수선과 재염색으로 맞을게요.</p><span class="soon">준비하고 있어요</span></div>
+</div></section>
+
+<section class="band visit">
+  <img src="images/shop.jpg" alt="">
+  <div class="in"><h2>제주에 오면, 갈 하우스로</h2><p>옷 한 벌 물들이고 가세요. 매장 위치와 여는 시간은 문을 열 때 알려 드릴게요.</p>
+  <div class="go"><a class="btn" href="#dye">염색 체험 예약</a><a class="btn line" href="#house">매장 다시 보기</a></div></div>
+</section>
+</main>
+
+<footer><div class="in"><a class="logo" href="#top"><b>갈</b>GAL</a><p>갈 GAL은 준비 중인 브랜드예요. 이 페이지의 사진은 AI로 만든 이미지이고, 상품과 가격은 바뀔 수 있어요.</p></div></footer>
+
+<dialog id="mine" aria-labelledby="mine-t">
+  <h2 id="mine-t">내 정보</h2>
+  <h3>내 예약 확인</h3><div class="row"><span id="my-book"></span><button type="button" id="cancel">예약 지우기</button></div>
+  <h3>알림 관리</h3><div class="row"><span id="my-bell"></span><button type="button" id="bell2"></button></div>
+  <button class="btn" type="button" id="mine-close">닫기</button>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+// 바래는 옷
+const says=['감물이 가장 진한 첫날의 색이에요.','자주 닿는 곳부터 조금씩 부드러워져요.','햇빛을 받아 밝은 갈색이 올라와요.','내가 입은 시간이 담긴, 하나뿐인 색이에요.'];
+const fade=()=>{const m=+$('time').value,k=m/12;
+  $('dark').setAttribute('opacity',Math.max(0,1-k*1.25));
+  $('light').setAttribute('opacity',Math.max(0,(k-.35)/.65)*.85);
+  $('stage').textContent=m===0?'새 옷':m===12?'1년 뒤':m+'개월 뒤';
+  $('say').textContent=says[m===0?0:m<6?1:m<12?2:3];
+  $('time').setAttribute('aria-valuetext',$('stage').textContent)};
+$('time').addEventListener('input',fade);fade();
+
+// 매장 둘러보기
+const rooms=[
+ ['돌담 입구','감물 천 커튼을 걷고 들어오세요. 체험 손님은 여기서 맞이해요.'],
+ ['페이드 월','진한 감물색이 연해지는 과정을 천으로 걸어 두었어요.'],
+ ['염색 공방과 수선 바','감물로 소품을 물들이고, 재봉틀로 옷을 고치는 자리예요.'],
+ ['워크웨어 존','자켓부터 부츠까지 입어 보고, 계절 한정 옷도 만나요.'],
+ ['바랜 옷의 벽','손님이 입어 바랜 옷과 그날의 사진을 걸어 두는 벽이에요.']];
+$('rooms').innerHTML=rooms.map((r,i)=>`<button type="button" data-i="${i}"><b>${r[0]}</b><span>${r[1]}</span></button>`).join('');
+const enter=i=>{[...$('photos').children].forEach((g,n)=>g.hidden=n!==i);
+  [...$('rooms').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))};
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)enter(+b.dataset.i)});enter(0);
+
+// 예약과 알림: 이 브라우저에만 저장
+let me={};try{me=JSON.parse(localStorage.getItem('gal-me'))||{}}catch{}
+const save=()=>{try{localStorage.setItem('gal-me',JSON.stringify(me))}catch{}show()};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const nice=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'})};
+const show=()=>{
+  $('my-book').textContent=me.book?`${nice(me.book.day)} ${me.book.hour}, ${me.book.item}, ${me.book.people}`:'아직 예약이 없어요.';
+  $('cancel').hidden=!me.book;
+  $('bell').textContent=me.bell?'알림 신청됨 (누르면 취소)':'출시 알림 받기';
+  $('my-bell').textContent=me.bell?'계절 한정 출시 알림을 켰어요.':'계절 한정 출시 알림이 꺼져 있어요.';
+  $('bell2').textContent=me.bell?'끄기':'켜기'};
+const t=new Date();t.setDate(t.getDate()+1);$('day').min=$('day').value=iso(t);
+$('book').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  me.book={day:$('day').value,item:f.get('item'),hour:f.get('hour'),people:f.get('people')};save();
+  $('booked').textContent=`${$('my-book').textContent}으로 담았어요. ‘내 정보’에서 볼 수 있어요.`});
+const ring=()=>{me.bell=!me.bell;save()};
+$('bell').addEventListener('click',ring);$('bell2').addEventListener('click',ring);
+$('cancel').addEventListener('click',()=>{delete me.book;$('booked').textContent='';save()});
+$('mine-open').addEventListener('click',()=>$('mine').showModal());
+$('mine-close').addEventListener('click',()=>$('mine').close());
+show();
+}
+</script>
+</body>
+</html>
