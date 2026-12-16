@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "구글 폼 자동 입력 (설문 테스트용)",
+  "version": "1.0.0",
+  "description": "구글 폼 설문 문항을 무작위 답으로 채워 줍니다. 제출 버튼은 직접 누릅니다.",
+  "action": {
+    "default_title": "구글 폼 자동 입력",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["https://docs.google.com/forms/d/e/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

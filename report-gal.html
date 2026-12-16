@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 로컬 의류 인식 설문 리포트</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #fbf7f1;
+    --surface-1: #ffffff;
+    --line: #e8e2d8;
+    --grid: #efebe4;
+    --text-primary: #1f2326;
+    --text-secondary: #62686e;
+    --hero-a: #5a3516; --hero-b: #9a5b2a;
+    --bar: #9a5b2a;
+    --bar-soft: #f0e0cf;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
+    --div-pos-2: #1b64be; --div-pos-1: #84b9f3; --div-mid: #d9d9d9; --div-neg-1: #f3a3a3; --div-neg-2: #dc3c3d;
+    --note-bg: #fff1e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #121416; --surface-1: #1b1e21; --line: #2e3338; --grid: #272b2f;
+      --text-primary: #eef0f1; --text-secondary: #a0a7ad;
+      --hero-a: #3a2210; --hero-b: #6e4120;
+      --bar: #c98a52; --bar-soft: #3d2b1c;
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
+      --div-pos-2: #338ced; --div-pos-1: #1b4f8f; --div-mid: #3d3d3d; --div-neg-1: #8a3a3a; --div-neg-2: #eb6263;
+      --note-bg: #3a2a1a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.6; word-break: keep-all;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 60px; }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    color: #fff; padding: 44px 0 70px; position: relative; overflow: hidden;
+  }
+  header.hero .wrap { padding-bottom: 0; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hero h1 { font-size: 30px; margin: 6px 0 8px; letter-spacing: -0.6px; }
+  .hero p { margin: 0; opacity: .88; }
+  .eyebrow { font-size: 13px; font-weight: 700; color: #ffd29a; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .hero .chip { font-size: 13px; padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.14); }
+  .hero .chip.warn { background: #ffd29a; color: #5a2e0a; font-weight: 700; }
+  .hero svg.wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 40px; }
+  .pdf-btn {
+    font: inherit; font-size: 14px; font-weight: 700;
+    padding: 9px 16px; border-radius: 99px; border: 0; cursor: pointer;
+    background: #fff; color: var(--hero-a); box-shadow: 0 4px 12px rgba(0,0,0,.18);
+  }
+  .pdf-btn:hover { box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  a.pdf-btn { text-decoration: none; display: inline-block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  @media (max-width: 560px) { .hero-top { flex-direction: column; align-items: flex-start; } .actions { justify-content: flex-start; } .pdf-btn { font-size: 13px; padding: 8px 13px; } }
+
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: -40px; position: relative; }
+  .kcard { background: var(--surface-1); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .kcard .num { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+  .kcard .num small { font-size: 15px; font-weight: 600; color: var(--text-secondary); margin-left: 2px; }
+  .kcard .lbl { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+
+  nav.toc { margin: 26px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  nav.toc a { font-size: 13px; color: var(--text-secondary); text-decoration: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface-1); }
+  nav.toc a:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+
+  h2.part { font-size: 15px; color: var(--text-secondary); margin: 34px 0 10px; font-weight: 700; }
+  section.q {
+    background: var(--surface-1); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 22px 18px; margin-bottom: 14px; scroll-margin-top: 16px;
+  }
+  .q-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .q h3 { font-size: 18px; margin: 0; letter-spacing: -0.3px; }
+  .q .type { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .chart { margin: 18px 0 6px; position: relative; }
+  .analysis { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--note-bg); font-size: 14.5px; }
+  .analysis p { margin: 0; }
+  .analysis p + p { margin-top: 4px; }
+  details.tbl { margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
+  details.tbl summary { cursor: pointer; }
+  details.tbl table { border-collapse: collapse; margin-top: 8px; width: 100%; max-width: 520px; }
+  details.tbl td, details.tbl th { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+  details.tbl td.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* 가로 막대 */
+  .hbars { display: flex; flex-direction: column; gap: 8px; }
+  .hrow { display: grid; grid-template-columns: minmax(130px, 38%) 1fr; gap: 12px; align-items: center; }
+  .hrow .name { font-size: 14px; text-align: right; }
+  .htrack { height: 26px; display: flex; align-items: center; }
+  .hbar { height: 18px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .hrow.muted .hbar { background: var(--bar-soft); }
+  .hrow.muted .name { color: var(--text-secondary); }
+  .hval { font-size: 13px; color: var(--text-secondary); margin-left: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hval b { color: var(--text-primary); }
+  .hit:hover .hbar, .hit:hover .col { filter: brightness(1.12); }
+  @media (max-width: 560px) { .hrow { grid-template-columns: 1fr; gap: 2px; } .hrow .name { text-align: left; } }
+
+  /* 세로 막대 */
+  .cols { display: flex; align-items: flex-end; gap: 14px; height: 200px; padding: 0 4px; border-bottom: 1px solid var(--line); }
+  .colwrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .col { width: 100%; max-width: 64px; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .colv { font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .colv b { color: var(--text-primary); }
+  .colnames { display: flex; gap: 14px; padding: 6px 4px 0; }
+  .colnames span { flex: 1; text-align: center; font-size: 13px; color: var(--text-secondary); }
+
+  /* 원형(도넛) */
+  .donut { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .donut svg { width: 200px; height: 200px; flex: none; }
+  .donut circle.seg { cursor: default; transition: stroke-width .1s; }
+  .donut circle.seg:hover { stroke-width: 38; }
+  .donut .ctr-n { font-size: 30px; font-weight: 800; fill: var(--text-primary); }
+  .donut .ctr-l { font-size: 13px; fill: var(--text-secondary); }
+  .dlegend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 220px; }
+  .dlegend li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
+  .dlegend i { width: 12px; height: 12px; border-radius: 3px; }
+  .dlegend .v { color: var(--text-secondary); font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dlegend .v b { color: var(--text-primary); font-size: 15px; margin-right: 4px; }
+
+  /* 양방향(일치↔다름) 막대 */
+  .div-axis { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+  .div-axis b { color: var(--text-primary); }
+  .divbar { position: relative; height: 44px; }
+  .divbar .center { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--text-secondary); opacity: .5; }
+  .divbar .piece { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 13.5px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .legend .v { color: var(--text-secondary); margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+  /* 주관식 묶음 */
+  .themes { display: flex; flex-direction: column; gap: 10px; }
+  .theme { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .theme-top { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; }
+  .rank { width: 26px; height: 26px; border-radius: 50%; background: var(--bar); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+  .theme:nth-child(n+5) .rank { background: var(--bar-soft); color: var(--text-primary); }
+  .theme h4 { margin: 0; font-size: 15.5px; }
+  .theme .cnt { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+  .theme .cnt b { color: var(--text-primary); font-size: 15px; }
+  .theme .mini { height: 6px; background: var(--grid); border-radius: 99px; margin: 8px 0 8px 36px; overflow: hidden; }
+  .theme .mini div { height: 100%; background: var(--bar); border-radius: 99px; }
+  .theme ul { margin: 0 0 0 36px; padding: 0; list-style: none; font-size: 14px; color: var(--text-secondary); }
+  .theme li { padding: 2px 0; }
+  .theme li .ko { display: block; font-size: 12.5px; opacity: .85; }
+  .theme li .x { font-size: 12px; margin-left: 6px; font-weight: 700; color: var(--text-primary); }
+
+  /* 인사이트 */
+  section.insights { margin-top: 30px; scroll-margin-top: 16px; }
+  section.insights > h2 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.4px; }
+  section.insights > p.lead { margin: 0 0 14px; color: var(--text-secondary); font-size: 14.5px; }
+  .ins-list { display: flex; flex-direction: column; gap: 12px; padding: 0; margin: 0; list-style: none; counter-reset: ins; }
+  .ins {
+    background: var(--surface-1); border: 1px solid var(--line); border-left: 5px solid #f28c28;
+    border-radius: 16px; padding: 18px 20px; counter-increment: ins;
+  }
+  .ins h3 { margin: 0 0 10px; font-size: 17.5px; letter-spacing: -0.3px; display: flex; gap: 10px; align-items: baseline; }
+  .ins h3::before {
+    content: counter(ins); flex: none; width: 26px; height: 26px; border-radius: 50%;
+    background: #f28c28; color: #fff; font-size: 14px; font-weight: 800;
+    display: inline-grid; place-items: center; transform: translateY(-1px);
+  }
+  .ins .row { display: grid; grid-template-columns: 64px 1fr; gap: 10px; font-size: 14.5px; padding: 6px 0; }
+  .ins .row + .row { border-top: 1px dashed var(--line); }
+  .ins .tag { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 0; text-align: center; height: fit-content; margin-top: 2px; }
+  .ins .tag.ev { background: var(--bar-soft); }
+  .ins .tag.app { background: var(--note-bg); }
+  .ins .row a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+  @media (max-width: 560px) { .ins .row { grid-template-columns: 1fr; gap: 4px; } .ins .tag { width: 64px; } }
+
+  /* 대표 그룹 */
+  section.groups { margin-top: 30px; scroll-margin-top: 16px; }
+  section.groups > h2 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.4px; }
+  section.groups > p.lead { margin: 0 0 14px; color: var(--text-secondary); font-size: 14.5px; }
+  .grp-share { background: var(--surface-1); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; }
+  .gseg { display: flex; height: 40px; gap: 2px; border-radius: 6px; overflow: hidden; }
+  .gseg > div { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .grp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .grp-grid { grid-template-columns: 1fr; } }
+  .grp { background: var(--surface-1); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 14px; border-top: 6px solid var(--c); }
+  .grp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .grp h3 { margin: 0; font-size: 18px; letter-spacing: -0.3px; }
+  .grp .share { font-size: 26px; font-weight: 800; letter-spacing: -1px; white-space: nowrap; }
+  .grp .share small { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; letter-spacing: 0; }
+  .grp .tagline { margin: 2px 0 12px; font-size: 14px; color: var(--text-secondary); }
+  .grp dl { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 6px 10px; font-size: 14px; }
+  .grp dt { color: var(--text-secondary); font-weight: 700; font-size: 13px; padding-top: 1px; }
+  .grp dd { margin: 0; }
+  .grp dd.hl { font-weight: 700; }
+  .grp dd .sub { font-weight: 400; color: var(--text-secondary); }
+  .grp .caution { margin: 10px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+
+  .tip {
+    position: fixed; pointer-events: none; z-index: 50;
+    background: var(--text-primary); color: var(--surface-1);
+    font-size: 13px; padding: 7px 10px; border-radius: 8px; max-width: 260px;
+    opacity: 0; transition: opacity .1s; line-height: 1.45;
+  }
+
+  /* 응답자 유형별 비교 */
+  section.compare { margin-top: 26px; scroll-margin-top: 16px; background: var(--surface-1); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  section.compare > h2 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.4px; }
+  section.compare > p.lead { margin: 0 0 14px; color: var(--text-secondary); font-size: 14.5px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; gap: 2px; background: var(--page); flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--text-secondary); padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--bar); color: #fff; font-weight: 700; }
+  .cmp-panel { margin-top: 16px; }
+  .cmp-panel[hidden] { display: none; }
+  .cmp-panel h3.ptitle { display: none; font-size: 16px; margin: 0 0 8px; }
+  .cmp-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; margin-bottom: 14px; }
+  .cmp-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .cmp-legend .n { color: var(--text-secondary); margin-left: 3px; }
+  .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 26px; }
+  .ind h4 { margin: 0 0 6px; font-size: 14.5px; }
+  .ind h4 small { font-weight: 400; color: var(--text-secondary); font-size: 12.5px; margin-left: 4px; }
+  .gbar { display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: center; height: 24px; }
+  .gbar .gl { font-size: 12.5px; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+  .gbar .gt { display: flex; align-items: center; height: 100%; border-left: 1px solid var(--line); }
+  .gbar .gb { height: 15px; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .gbar .gv { font-size: 12.5px; color: var(--text-secondary); margin-left: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gbar .gv b { color: var(--text-primary); }
+  .gbar.top .gv b { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--bar); text-underline-offset: 3px; }
+  .cmp-note { margin-top: 10px; font-size: 12.5px; color: var(--text-secondary); }
+  @page { size: A4 portrait; margin: 14mm 12mm; }
+  @media print {
+    :root {
+      color-scheme: light;
+      --page: #fff; --surface-1: #fff; --line: #dcd6cc; --grid: #efebe4;
+      --text-primary: #1f2326; --text-secondary: #555b61;
+      --hero-a: #5a3516; --hero-b: #9a5b2a; --bar: #9a5b2a; --bar-soft: #f0e0cf;
+      --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
+      --div-pos-2: #1b64be; --div-pos-1: #84b9f3; --div-mid: #d9d9d9; --div-neg-1: #f3a3a3; --div-neg-2: #dc3c3d;
+      --note-bg: #fff1e3;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fff; font-size: 12.5px; }
+    .actions, .pdf-btn, nav.toc, .tip, details.tbl, .seg { display: none !important; }
+    .cmp-panel[hidden] { display: block !important; }
+    .cmp-panel h3.ptitle { display: block; }
+    .cmp-panel { margin-top: 22px; }
+    .cmp-grid { grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+    .ind, .cmp-legend, .cmp-note, .grp-grid > .grp { break-inside: avoid; page-break-inside: avoid; }
+    .cmp-panel h3.ptitle, .cmp-legend, section.compare > p.lead, section.insights > p.lead, section.groups > p.lead { break-after: avoid; page-break-after: avoid; }
+    section.insights > h2, section.groups > h2, section.compare > h2 { break-after: avoid; page-break-after: avoid; }
+    section.compare { border: 0; padding: 0; }
+    /* 큰 덩어리는 새 페이지에서 시작 */
+    section.groups, section.compare, #report > h2.part:first-child { break-before: page; page-break-before: always; }
+    .wrap { max-width: none; padding: 0; }
+    header.hero { padding: 22px 18px 34px; border-radius: 12px; }
+    header.hero .wrap { padding: 0; }
+    .hero svg.wave { display: none; }
+    .summary { margin-top: 12px; }
+    .grp-grid { grid-template-columns: 1fr 1fr; }
+    .grp, .grp-share, .ins, .kcard, .theme, .chart, .analysis, section.q:not(#q10) { break-inside: avoid; page-break-inside: avoid; }
+    h2.part, .q-head { break-after: avoid; page-break-after: avoid; }
+  }
+
+  footer { margin-top: 30px; font-size: 13px; color: var(--text-secondary); text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="eyebrow">🧵 SURVEY REPORT</div>
+      <div class="actions">
+        <a class="pdf-btn" href="report-gal.docx" download="제주로컬의류_설문리포트.docx">📝 Word로 받기</a>
+        <a class="pdf-btn" href="report-gal.xlsx" download="제주로컬의류_문항별집계.xlsx">📊 Excel로 받기</a>
+        <button type="button" class="pdf-btn" id="pdfBtn">📄 PDF로 저장</button>
+      </div>
+    </div>
+    <h1>제주 로컬 의류 인식 설문 리포트</h1>
+    <p>구글 폼 「제주 로컬 의류 인식 설문」에 들어온 응답 50건을 문항별로 정리했습니다.</p>
+    <div class="meta">
+      <span class="chip">응답자 50명</span>
+      <span class="chip">2026.12.16 응답</span>
+      <span class="chip">10문항</span>
+      <span class="chip warn">⚠ 연습용 가상 응답</span>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 V40 H0 Z" fill="var(--page)"/>
+  </svg>
+</header>
+
+<div class="wrap">
+  <div class="summary">
+    <div class="kcard"><div class="num">56<small>%</small></div><div class="lbl"><b>빈티지·워크웨어 스타일에 관심</b>이 있음 (매우·편이다 28명)</div></div>
+    <div class="kcard"><div class="num">72<small>%</small></div><div class="lbl">입을수록 <b>색이 옅어지는 옷이 괜찮다</b> (좋다 19명 + 상관없다 17명)</div></div>
+    <div class="kcard"><div class="num">46<small>%</small></div><div class="lbl">매장에서 해 보고 싶은 경험 1위 – <b>감물염색 체험</b> (23명)</div></div>
+  </div>
+
+
+
+  <section class="insights" id="insights">
+    <h2>💡 핵심 인사이트 5가지</h2>
+    <p class="lead">문항별 결과와 응답자 유형별 비교에서, 갈 GAL 서비스 기획에 바로 쓸 수 있는 내용을 골랐습니다.</p>
+    <ol class="ins-list">
+      <li class="ins">
+        <h3>바래는 색은 약점이 아니라 팔 거리다</h3>
+        <div class="row"><span class="tag ev">근거</span><span>색이 옅어지는 옷을 <b>72%</b>가 괜찮다고 했고(좋다 38% + 상관없다 34%), ‘좋다’고 한 19명 중 <b>32%</b>는 8만 원 이상을 낼 수 있다고 해 전체 평균(18%)보다 높습니다. → <a href="#q5">5번</a></span></div>
+        <div class="row"><span class="tag app">반영</span><span>상품 페이지와 택에 <b>‘새 옷 → 1년 입은 옷’ 색 변화 사진</b>을 나란히 보여 주고, 색 변화를 대표 판매 포인트로 내세웁니다.</span></div>
+      </li>
+      <li class="ins">
+        <h3>제주 이야기보다 ‘입기 좋은 옷’이 먼저다</h3>
+        <div class="row"><span class="tag ev">근거</span><span>옷을 고르는 기준 1위는 <b>소재·품질과 편안함(각 36%)</b>이고, 브랜드 이야기는 14%에 그칩니다. 여행지에서 옷을 사 본 42명 중 <b>38%</b>는 여행 후 거의 입지 않았습니다. → <a href="#q3">3번</a> · <a href="#q6">6번</a></span></div>
+        <div class="row"><span class="tag app">반영</span><span>소개 순서를 <b>소재·착용감 → 일상 코디(출근복 포함) → 제주 이야기</b>로 잡고, 기념품 티가 아닌 데일리웨어 디자인으로 만듭니다.</span></div>
+      </li>
+      <li class="ins">
+        <h3>감물염색 체험이 첫 방문의 문을 연다</h3>
+        <div class="row"><span class="tag ev">근거</span><span>매장에서 해 보고 싶은 경험 1위는 <b>감물염색 체험(46%)</b>입니다. 특히 제주에 아직 안 가 본 사람(<b>67%</b>)과 빈티지 관심이 ‘보통’인 사람(<b>67%</b>)이 가장 많이 원했습니다. → <a href="#q8">8번</a> · <a href="#compare">유형별 비교</a></span></div>
+        <div class="row"><span class="tag app">반영</span><span>여행 일정에 끼워 넣기 쉬운 <b>짧은 감물염색 체험을 온라인 예약 상품</b>으로 만들고, 처음 오는 손님의 대표 입구로 홍보합니다.</span></div>
+      </li>
+      <li class="ins">
+        <h3>다시 오게 하는 것은 체험이 아니라 신제품과 수선이다</h3>
+        <div class="row"><span class="tag ev">근거</span><span>재방문 이유는 <b>계절 한정 신제품(38%)</b>과 <b>무료 수선·재염색(28%)</b>이 상위이고, 염색을 다시 하려고 오겠다는 사람은 <b>8%</b>뿐입니다. 제주 거주민은 수선·신제품을 각각 <b>56%</b>가 꼽았습니다. → <a href="#q9">9번</a></span></div>
+        <div class="row"><span class="tag app">반영</span><span>구매 고객을 <b>수선·재염색 멤버십</b>에 등록하고, 계절 한정 제품이 나올 때 알림을 보내 재방문을 이끕니다.</span></div>
+      </li>
+      <li class="ins">
+        <h3>가격 기준선은 5만 원, 연령에 따라 두 갈래로 간다</h3>
+        <div class="row"><span class="tag ev">근거</span><span>스웨트셔츠 지불 의향은 <b>3~5만 원(40%)</b>이 가장 많고, 5만 원 이상도 <b>40%</b>이지만 12만 원 이상은 0명입니다. 5만 원 이상을 내겠다는 비율이 <b>40대 이상은 75%</b>, <b>20대는 31%</b>입니다. → <a href="#q7">7번</a> · <a href="#compare">유형별 비교</a></span></div>
+        <div class="row"><span class="tag app">반영</span><span>20대를 위한 <b>3~5만 원 입문 라인</b>(티셔츠·손수건·토트백)과 품질을 앞세운 <b>5~8만 원 대표 스웨트셔츠</b>로 나누고, 12만 원 이상 상품은 두지 않습니다.</span></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="groups" id="groups">
+    <h2>🧑‍🤝‍🧑 대표 그룹 4가지</h2>
+    <p class="lead">제주와의 관계(2번)와 빈티지 관심도(4번)가 응답을 가장 크게 가르는 기준이라, 이 두 가지로 50명을 겹치지 않게 나눴습니다. 먼저 제주 거주민을 한 그룹으로 묶고, 나머지는 빈티지 관심도에 따라 세 그룹으로 나눴습니다.</p>
+    <div class="grp-share">
+      <div class="gseg" role="img" aria-label="그룹 비율: 빈티지 팬 여행자 44%, 체험 탐색형 24%, 동네 단골 후보 18%, 실속 관망형 14%">
+        <div style="flex:22;background:var(--series-1)">44%</div>
+        <div style="flex:12;background:var(--series-2)">24%</div>
+        <div style="flex:9;background:var(--series-3)">18%</div>
+        <div style="flex:7;background:var(--series-4)">14%</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--series-1)"></i>빈티지 팬 여행자<span class="v">22명</span></span>
+        <span><i style="background:var(--series-2)"></i>체험 탐색형<span class="v">12명</span></span>
+        <span><i style="background:var(--series-3)"></i>동네 단골 후보<span class="v">9명</span></span>
+        <span><i style="background:var(--series-4)"></i>실속 관망형<span class="v">7명</span></span>
+      </div>
+    </div>
+    <div class="grp-grid">
+      <div class="grp" style="--c:var(--series-1)">
+        <div class="grp-top"><h3>🧥 빈티지 팬 여행자</h3><div class="share">44%<small>22명</small></div></div>
+        <p class="tagline">제주를 여행하며 빈티지·워크웨어에 관심 있는 사람 (거주민 제외, 4번 ‘매우·편이다’)</p>
+        <dl>
+          <dt>주요 특징</dt><dd><b>20대가 55%</b>(12명), <b>최근 1년 안에 여행한 사람이 68%</b>(15명). 색이 옅어지는 옷을 <b>‘멋이 생겨 좋다’ 59%</b>(13명) <span class="sub">· 옷을 고를 때 편안함 41%</span></dd>
+          <dt>가장 큰 불편</dt><dd class="hl">마음은 있지만 가격이 부담 <span class="sub">— 55%(12명)가 5만 원 미만까지만 낼 수 있고, 8만 원 이상을 낼 수 있는 사람은 36%(8명)로 나뉨</span></dd>
+          <dt>가장 원하는 것</dt><dd class="hl">계절 한정 신제품 · 감물염색 체험 <span class="sub">— 각각 55%(12명). 내 옷 사진 전시도 23%(5명)</span></dd>
+        </dl>
+      </div>
+      <div class="grp" style="--c:var(--series-2)">
+        <div class="grp-top"><h3>🎨 체험 탐색형</h3><div class="share">24%<small>12명</small></div></div>
+        <p class="tagline">빈티지에 관심이 ‘보통’인 여행 경험자·미방문자 (거주민 제외)</p>
+        <dl>
+          <dt>주요 특징</dt><dd>연령이 고르고, <b>1년보다 전에 여행한 사람이 58%</b>(7명). 옷을 고를 때 <b>디자인 58%</b>(7명)를 가장 중요하게 봄 <span class="sub">· 3~5만 원 지불 67%(8명)</span></dd>
+          <dt>가장 큰 불편</dt><dd class="hl">여행지에서 산 옷을 결국 안 입게 됨 <span class="sub">— 50%(6명)가 거의 입거나 쓰지 않음. 색 유지를 원하는 사람도 33%(4명)</span></dd>
+          <dt>가장 원하는 것</dt><dd class="hl">감물염색 체험 <span class="sub">— 58%(7명). 다시 올 이유로는 ‘제주에 다시 갈 일이 있어서’ 50%(6명)가 가장 많아, 브랜드만의 재방문 이유는 아직 약함</span></dd>
+        </dl>
+      </div>
+      <div class="grp" style="--c:var(--series-3)">
+        <div class="grp-top"><h3>🏡 동네 단골 후보</h3><div class="share">18%<small>9명</small></div></div>
+        <p class="tagline">제주에 살고 있는 사람 (2번 ‘제주에 살고 있다’)</p>
+        <dl>
+          <dt>주요 특징</dt><dd><b>40대 이상이 56%</b>(5명). 옷을 고를 때 소재·품질 44%(4명), <b>브랜드 이야기 33%</b>(3명, 전체 14%의 2배 이상) <span class="sub">· 5~8만 원 지불 56%(5명)</span></dd>
+          <dt>가장 큰 불편</dt><dd class="hl">관광객용 옷이라 살 일이 없음 <span class="sub">— 56%(5명)가 여행지에서 옷·기념품을 산 적이 없음</span></dd>
+          <dt>가장 원하는 것</dt><dd class="hl">무료 수선·재염색 · 계절 한정 신제품 <span class="sub">— 각각 56%(5명). 매장에서는 지역 소품·염색 체험(각 44%)</span></dd>
+        </dl>
+      </div>
+      <div class="grp" style="--c:var(--series-4)">
+        <div class="grp-top"><h3>🧮 실속 관망형</h3><div class="share">14%<small>7명</small></div></div>
+        <p class="tagline">빈티지·워크웨어에 관심이 없는 사람 (4번 ‘관심 없는 편이다·전혀 관심 없다’)</p>
+        <dl>
+          <dt>주요 특징</dt><dd><b>30대가 57%</b>(4명), 1년보다 전에 여행한 사람 71%(5명). 옷을 고를 때 <b>소재·품질 71%</b>(5명)</dd>
+          <dt>가장 큰 불편</dt><dd class="hl">낡아 보이는 스타일이 취향에 맞지 않음 <span class="sub">— 색 유지를 원하거나 잘 모르겠다 71%(5명), 3만 원 미만까지만 지불 57%(4명)</span></dd>
+          <dt>가장 원하는 것</dt><dd class="hl">특별한 경험보다 둘러보고 사기 <span class="sub">— ‘옷만 둘러보고 사는 것으로 충분’ 71%(5명), 다시 찾을 이유 없음 43%(3명)</span></dd>
+        </dl>
+      </div>
+    </div>
+    <p class="cmp-note">※ 그룹 인원이 7~22명으로 적어, 한두 명에 따라 비율이 크게 달라질 수 있습니다. 방향을 잡는 참고 자료로 봐 주세요.</p>
+  </section>
+
+  <section class="compare" id="compare">
+    <h2>👥 응답자 유형별 비교</h2>
+    <p class="lead">응답자를 한 가지 기준으로 나눠, 유형마다 핵심 응답을 고른 사람의 비율(유형 안에서 %)을 비교합니다. 위의 버튼으로 나누는 기준을 바꿀 수 있습니다.</p>
+    <div class="seg" role="group" aria-label="나누는 기준">
+      <button type="button" data-k="rel" aria-pressed="true">제주와의 관계</button>
+      <button type="button" data-k="age" aria-pressed="false">연령대</button>
+      <button type="button" data-k="vin" aria-pressed="false">빈티지 관심도</button>
+    </div>
+    <div id="cmp"></div>
+  </section>
+
+  <nav class="toc" aria-label="문항 바로가기">
+    <a href="#insights">💡 인사이트</a>
+    <a href="#groups">🧑‍🤝‍🧑 대표 그룹</a>
+    <a href="#compare">👥 유형별 비교</a>
+    <a href="#q1">1 연령대</a><a href="#q2">2 제주와의 관계</a><a href="#q3">3 옷 고르는 기준</a><a href="#q4">4 빈티지 관심</a>
+    <a href="#q5">5 색이 옅어지는 옷</a><a href="#q6">6 여행지 옷 사용</a><a href="#q7">7 지불 의향</a><a href="#q8">8 매장 경험</a>
+    <a href="#q9">9 재방문 이유</a><a href="#q10">10 자유 의견</a>
+  </nav>
+
+  <div id="report"></div>
+
+  <footer>
+    복수 선택 문항(3·8·9번)의 %는 응답자 50명 중 그 보기를 고른 사람의 비율이라 합계가 100%를 넘습니다.<br>
+    자료: docs/의류설문결과.xlsx (구글 폼 응답 내보내기, 2026.12.16 응답 50건 · 연습용 가상 응답)
+  </footer>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const N = 50;
+const SECTIONS = [
+  { part: "Ⅰ. 응답자 정보" },
+  { id: "q1", title: "1. 연령대", type: "단일 선택 · 세로 막대", chart: "cols",
+    data: [["10대",4],["20대",16],["30대",18],["40대",6],["50대 이상",6]],
+    analysis: [
+      "<b>30대(36%)와 20대(32%)가 응답자의 68%</b>로 중심을 이루고, 40대 이상은 12명(24%), 10대는 4명(8%)입니다.",
+      "연령에 따라 취향이 갈립니다. <b>20대는 16명 중 13명(81%)이 빈티지·워크웨어에 관심</b>이 있었지만, 30대는 50%, 40대는 6명 중 1명이었습니다."
+    ] },
+  { id: "q2", title: "2. 제주와의 관계", type: "단일 선택 · 원형", chart: "donut",
+    data: [["최근 1년 안에 제주를 여행했다",17],["1년보다 전에 제주를 여행했다",15],["제주에 살고 있다",9],["아직 제주에 가 본 적이 없다",9]],
+    analysis: [
+      "<b>제주 여행 경험자가 32명(64%)</b>으로 가장 많고, 제주 거주민과 아직 안 가 본 사람이 각각 9명(18%)입니다.",
+      "최근 1년 안에 여행한 17명 중 12명(71%)은 여행지에서 산 옷·기념품을 자주 또는 가끔 쓴다고 답했습니다. 반면 <b>거주민 9명 중 5명은 여행지에서 옷을 산 적이 없어</b>, 거주민에게는 ‘기념품’이 아닌 다른 이유가 필요합니다."
+    ] },
+  { part: "Ⅱ. 옷을 고르는 기준" },
+  { id: "q3", title: "3. 옷을 살 때 가장 중요하게 보는 것", type: "복수 선택 (최대 2개) · 가로 막대", chart: "hbars",
+    data: [["소재와 품질",18],["입었을 때의 편안함",18],["디자인·스타일",16],["가격",14],["브랜드가 가진 이야기나 가치",7],["오래 입을 수 있는 튼튼함",6]],
+    analysis: [
+      "<b>소재와 품질, 편안함(각 36%)이 공동 1위</b>이고 디자인(32%)과 가격(28%)이 뒤따릅니다. 상위 4개가 14~18명으로 고르게 나뉩니다.",
+      "<b>‘브랜드 이야기’(14%)와 ‘튼튼함’(12%)은 하위권</b>입니다. 제주 이야기를 앞세우기보다, 먼저 입기 좋은 옷이라는 기본을 보여 주는 편이 설득력이 있습니다."
+    ] },
+  { id: "q4", title: "4. 빈티지·워크웨어 스타일에 대한 관심", type: "단일 선택 (5점 척도) · 양방향 막대", chart: "div",
+    left: "관심 있음", right: "관심 없음", base: "응답자",
+    data: [["매우 관심 있다",11,"pos2"],["관심 있는 편이다",17,"pos1"],["보통이다",15,"mid"],["관심 없는 편이다",2,"neg1"],["전혀 관심 없다",5,"neg2"]],
+    analysis: [
+      "<b>관심 있음 56%(28명)가 관심 없음 14%(7명)의 4배</b>입니다. ‘보통’ 15명(30%)은 경험해 보면 마음이 바뀔 수 있는 층입니다.",
+      "관심이 클수록 지불 의향도 높습니다. ‘매우 관심’ 11명 중 6명(55%)은 5만 원 이상을 낼 수 있다고 했고, ‘전혀 관심 없음’ 5명은 모두 3만 원 미만이거나 사지 않겠다고 답했습니다."
+    ] },
+  { id: "q5", title: "5. 햇빛과 세탁에 따라 색이 옅어지는 옷", type: "단일 선택 · 원형", chart: "donut",
+    data: [["시간이 지날수록 멋이 생겨 좋다",19],["크게 상관없다",17],["새 옷 같은 색이 유지되는 편이 좋다",10],["잘 모르겠다",4]],
+    analysis: [
+      "<b>‘멋이 생겨 좋다’(38%)가 1위</b>이고, ‘상관없다’(34%)까지 합치면 <b>72%가 색 변화를 받아들입니다.</b> 색 유지를 원하는 사람은 20%입니다.",
+      "‘좋다’고 답한 19명 중 6명(32%)은 8만 원 이상을 낼 수 있다고 해, 전체 평균(18%)보다 높았습니다. 색 변화는 단점이 아니라 <b>값을 더 받을 수 있는 특징</b>이 될 수 있습니다."
+    ] },
+  { part: "Ⅲ. 여행지 의류 경험과 가격" },
+  { id: "q6", title: "6. 여행지에서 산 옷·기념품을 여행 후에 쓰는 정도", type: "단일 선택 · 가로 막대", chart: "hbars",
+    data: [["자주 입거나 쓴다",9],["가끔 입거나 쓴다",17],["거의 입거나 쓰지 않는다",16],["여행지에서 옷이나 기념품을 산 적이 없다",8]],
+    muted: ["여행지에서 옷이나 기념품을 산 적이 없다"],
+    analysis: [
+      "산 적이 있는 42명 중 <b>16명(38%)은 여행 후 거의 쓰지 않는다</b>고 답했습니다. 자주 쓴다는 사람은 9명(21%)뿐입니다.",
+      "여행지 옷이 ‘한 번 입고 마는 기념품’이 되기 쉽다는 뜻입니다. 3번에서 품질·편안함을 가장 중요하게 본 것과 같은 흐름으로, <b>일상에서도 입을 수 있는 옷</b>이어야 합니다."
+    ] },
+  { id: "q7", title: "7. 제주에서 만든 스웨트셔츠 한 벌의 지불 의향", type: "단일 선택 · 세로 막대", chart: "cols",
+    data: [["3만 원 미만",9],["3~5만 원",20],["5~8만 원",11],["8~12만 원",9],["12만 원 이상",0],["사지 않을 것",1]],
+    analysis: [
+      "<b>3~5만 원이 40%(20명)로 가장 많습니다.</b> 그래도 5만 원 이상을 낼 수 있다는 사람도 20명(40%)이나 되고, 12만 원 이상은 한 명도 없었습니다.",
+      "가격 기준선은 <b>5만 원 안팎</b>이고, 빈티지에 관심이 많은 층을 겨냥한 상품은 5~12만 원대도 노려 볼 만합니다. ‘사지 않겠다’는 1명(2%)뿐입니다."
+    ] },
+  { part: "Ⅳ. 매장과 재방문" },
+  { id: "q8", title: "8. 제주 의류 매장에서 해 보고 싶은 경험", type: "복수 선택 (최대 2개) · 가로 막대", chart: "hbars",
+    data: [["천연 염색(감물염색) 체험",23],["지역 농장·카페와 함께 만든 소품 구경하기",14],["바지 밑단 줄이기 등 현장 수선",12],["다른 손님이 오래 입은 옷 구경하기",7],["옷만 둘러보고 사는 것으로 충분하다",10]],
+    muted: ["옷만 둘러보고 사는 것으로 충분하다"],
+    analysis: [
+      "<b>감물염색 체험이 46%(23명)로 압도적인 1위</b>이고, 지역 소품(28%)과 현장 수선(24%)이 뒤따릅니다.",
+      "‘옷만 사는 것으로 충분하다’는 10명(20%)뿐이라, <b>응답자 80%가 매장에서 무언가를 경험하고 싶어 합니다.</b>"
+    ] },
+  { id: "q9", title: "9. 한 번 산 브랜드의 매장을 다시 찾는 이유", type: "복수 선택 (최대 2개) · 가로 막대", chart: "hbars",
+    data: [["계절 한정 신제품",19],["구매한 옷의 무료 수선·재염색",14],["제주에 다시 갈 일이 있어서",10],["내가 입은 옷 사진이 매장에 전시되는 것",6],["염색 체험을 다시 하고 싶어서",4],["다시 찾을 이유가 특별히 없다",7]],
+    muted: ["다시 찾을 이유가 특별히 없다"],
+    analysis: [
+      "<b>계절 한정 신제품(38%)과 무료 수선·재염색(28%)</b>이 다시 찾게 하는 두 가지 큰 이유입니다.",
+      "8번에서 염색 체험은 46%가 원했지만, <b>염색을 다시 하려고 재방문하겠다는 사람은 4명(8%)</b>뿐입니다. 체험은 첫 방문을 이끌고, 재방문은 신제품과 수선이 맡아야 합니다."
+    ] },
+  { part: "Ⅴ. 자유 의견" },
+  { id: "q10", title: "10. 제주에서 만든 옷·브랜드에 대한 생각", type: "주관식 · 22명 응답 · 비슷한 내용끼리 묶음", chart: "themes",
+    data: [
+      { theme: "직접 해 보는 염색 체험", items: [
+        ["감물염색 체험을 하면서 내가 입을 옷을 직접 물들여 보고 싶어요.",3],
+        ["염색 체험은 친구들이랑 같이 해 보고 싶어요.",2]] },
+      { theme: "지역과 함께하는 가게", items: [
+        ["지역 농장이나 카페와 함께 만든다는 점이 좋아요.",3],
+        ["관광객만을 위한 가게가 아니라 동네 사람도 들르는 곳이면 좋겠어요.",2]] },
+      { theme: "제주 이야기가 담긴 빈티지", items: [
+        ["빈티지 워크웨어인데 제주 이야기가 담겨 있으면 꼭 사고 싶어요.",2],
+        ["갈옷을 어릴 때부터 봐 왔는데 요즘 스타일로 나오면 반가울 것 같아요.",1]] },
+      { theme: "일상에서 입을 수 있는 디자인", items: [
+        ["출근할 때도 입을 수 있는 무난한 디자인이면 좋겠어요.",2]] },
+      { theme: "수선 서비스와 가격", items: [
+        ["무료 수선을 해 준다면 가격이 조금 높아도 살 의향이 있어요.",2]] },
+      { theme: "천연 소재·선물", items: [
+        ["천연 염색이라 피부에 순하다면 가족 선물로도 좋겠어요.",2]] },
+      { theme: "부담 없는 소품부터", items: [
+        ["손수건이나 토트백처럼 싼 소품부터 사 볼 것 같아요.",1]] },
+      { theme: "사진 찍기 좋은 매장", items: [
+        ["인스타에 올리기 좋은 매장이면 가 보고 싶어요.",1]] },
+      { theme: "취향에 맞지 않음", items: [
+        ["낡은 느낌의 옷은 제 취향이 아니라서 잘 모르겠어요.",1]] },
+    ],
+    analysis: [
+      "가장 많이 나온 것은 <b>염색 체험(5명)</b>과 <b>지역과 함께하는 가게(5명)</b>입니다. 8번의 염색 체험 1위, 지역 소품 2위와 같은 결과입니다.",
+      "<b>“무료 수선이 있으면 가격이 높아도 산다”(2명)</b>는 9번의 수선 수요와 이어집니다. 부정적인 의견은 1명뿐이었습니다."
+    ] },
+];
+
+const pct = n => Math.round(n / N * 100);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const root = document.getElementById("report");
+const tip = document.getElementById("tip");
+
+function tipOn(el, html) {
+  el.addEventListener("mousemove", e => {
+    tip.innerHTML = html; tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = (e.clientY + 16) + "px";
+  });
+  el.addEventListener("mouseleave", () => tip.style.opacity = 0);
+}
+function table(rows) {
+  return `<details class="tbl"><summary>표로 보기</summary><table><tr><th>항목</th><th>응답 수</th><th>비율 (50명 중)</th></tr>${
+    rows.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${r[1]}명</td><td class="n">${pct(r[1])}%</td></tr>`).join("")}</table></details>`;
+}
+
+function hbars(sec) {
+  const max = Math.max(...sec.data.map(d => d[1]));
+  const box = document.createElement("div"); box.className = "hbars";
+  sec.data.forEach(([name, n]) => {
+    const row = document.createElement("div");
+    row.className = "hrow hit" + ((sec.muted || []).includes(name) ? " muted" : "");
+    row.innerHTML = `<div class="name">${esc(name)}</div>
+      <div class="htrack"><div class="hbar" style="width:${n / max * 80}%"></div><span class="hval"><b>${n}명</b> · ${pct(n)}%</span></div>`;
+    tipOn(row, `<b>${esc(name)}</b><br>${n}명 · 응답자 ${N}명 중 ${pct(n)}%`);
+    box.appendChild(row);
+  });
+  return box;
+}
+function cols(sec) {
+  const max = Math.max(...sec.data.map(d => d[1]));
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<div class="cols">${sec.data.map(([name, n]) => `
+      <div class="colwrap hit" data-name="${esc(name)}" data-n="${n}"><div class="colv"><b>${n}</b>명</div><div class="col" style="height:${n / max * 80}%"></div></div>`).join("")}</div>
+    <div class="colnames">${sec.data.map(d => `<span>${esc(d[0])}</span>`).join("")}</div>`;
+  wrap.querySelectorAll(".colwrap").forEach(c => tipOn(c, `<b>${c.dataset.name}</b><br>${c.dataset.n}명 · ${pct(+c.dataset.n)}%`));
+  return wrap;
+}
+function donut(sec) {
+  const total = sec.data.reduce((a, d) => a + d[1], 0);
+  const r = 70, C = 2 * Math.PI * r, gap = 2;
+  let start = 0;
+  const segs = sec.data.map(([name, n], i) => {
+    const len = n / total * C;
+    const s = `<circle class="seg" cx="100" cy="100" r="${r}" fill="none" stroke="var(--series-${i + 1})" stroke-width="34"
+      stroke-dasharray="${Math.max(len - gap, 0.5)} ${C - Math.max(len - gap, 0.5)}" stroke-dashoffset="${-start}"
+      transform="rotate(-90 100 100)" data-name="${esc(name)}" data-n="${n}"></circle>`;
+    start += len; return s;
+  }).join("");
+  const wrap = document.createElement("div"); wrap.className = "donut";
+  wrap.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(sec.title)} 원형 그래프">${segs}
+      <text class="ctr-n" x="100" y="104" text-anchor="middle">${total}</text>
+      <text class="ctr-l" x="100" y="126" text-anchor="middle">명</text></svg>
+    <ul class="dlegend">${sec.data.map(([name, n], i) => `<li><i style="background:var(--series-${i + 1})"></i><span>${esc(name)}</span><span class="v"><b>${Math.round(n / total * 100)}%</b>${n}명</span></li>`).join("")}</ul>`;
+  wrap.querySelectorAll("circle.seg").forEach(c => tipOn(c, `<b>${c.dataset.name}</b><br>${c.dataset.n}명 · ${Math.round(c.dataset.n / total * 100)}%`));
+  return wrap;
+}
+function div(sec) {
+  const total = sec.data.reduce((a, d) => a + d[1], 0); // 정보를 찾아본 사람만
+  const [p2, p1, mid, n1, n2] = sec.data;
+  const share = d => d[1] / total * 100;
+  const half = Math.max(share(p2) + share(p1), share(n1) + share(n2)) + share(mid) / 2 + 4;
+  const scale = 50 / half, center = 50;
+  const pieces = [];
+  let x = center - share(mid) / 2 * scale;
+  [[p1,"var(--div-pos-1)","var(--text-primary)"],[p2,"var(--div-pos-2)","#fff"]].forEach(([d, c, t]) => { const w = share(d) * scale; x -= w; pieces.push({ d, c, t, x, w }); });
+  pieces.push({ d: mid, c: "var(--div-mid)", t: "var(--text-primary)", x: center - share(mid) / 2 * scale, w: share(mid) * scale });
+  x = center + share(mid) / 2 * scale;
+  [[n1,"var(--div-neg-1)","var(--text-primary)"],[n2,"var(--div-neg-2)","#fff"]].forEach(([d, c, t]) => { const w = share(d) * scale; pieces.push({ d, c, t, x, w }); x += w; });
+  const agree = p1[1] + p2[1], dis = n1[1] + n2[1];
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<div class="div-axis"><span>◀ ${sec.left} <b>${Math.round(agree / total * 100)}%</b> (${agree}명)</span><span>${sec.right} <b>${Math.round(dis / total * 100)}%</b> (${dis}명) ▶</span></div>
+    <div class="divbar">${pieces.map(p => `<div class="piece hit" style="left:${p.x}%;width:calc(${p.w}% - 2px);margin-left:1px;background:${p.c};color:${p.t}" data-name="${p.d[0]}" data-n="${p.d[1]}">${p.w > 7 ? Math.round(p.d[1] / total * 100) + "%" : ""}</div>`).join("")}<div class="center" style="left:50%"></div></div>
+    <div class="legend">${pieces.slice().sort((a, b) => a.x - b.x).map(p => `<span><i style="background:${p.c}"></i>${p.d[0]}<span class="v">${p.d[1]}명</span></span>`).join("")}
+      ${sec.extra ? `<span style="color:var(--text-secondary)">· 그래프에서 제외: ${sec.extra[0]} ${sec.extra[1]}명</span>` : ""}</div>`;
+  wrap.querySelectorAll(".piece").forEach(c => tipOn(c, `<b>${c.dataset.name}</b><br>${c.dataset.n}명 · ${sec.base} ${total}명 중 ${Math.round(c.dataset.n / total * 100)}%`));
+  return wrap;
+}
+function themes(sec) {
+  const order = sec.data.map(t => ({ ...t, n: t.items.reduce((a, i) => a + i[1], 0) })).sort((a, b) => b.n - a.n);
+  const max = order[0].n;
+  const box = document.createElement("div"); box.className = "themes";
+  order.forEach((t, i) => {
+    const el = document.createElement("div"); el.className = "theme";
+    el.innerHTML = `<div class="theme-top"><span class="rank">${i + 1}</span><h4>${esc(t.theme)}</h4><span class="cnt"><b>${t.n}</b>명</span></div>
+      <div class="mini"><div style="width:${t.n / max * 100}%"></div></div>
+      <ul>${t.items.slice().sort((a, b) => b[1] - a[1]).map(([q, n, ko]) => `<li>“${esc(q)}”${n > 1 ? `<span class="x">×${n}</span>` : ""}${ko ? `<span class="ko">→ ${esc(ko)}</span>` : ""}</li>`).join("")}</ul>`;
+    box.appendChild(el);
+  });
+  return box;
+}
+
+// ── 응답자 유형별 비교 ──────────────────────────────
+// 응답 원자료 50건: [연령, 관계, 3번, 4번, 5번, 6번, 7번, 8번, 9번]
+const RAW = [["50대 이상","1년보다 전에 제주를 여행했다","소재와 품질, 오래 입을 수 있는 튼튼함","관심 없는 편이다","크게 상관없다","가끔 입거나 쓴다","5만 원 이상 ~ 8만 원 미만","옷만 둘러보고 사는 것으로 충분하다","다시 찾을 이유가 특별히 없다"],["50대 이상","1년보다 전에 제주를 여행했다","소재와 품질, 입었을 때의 편안함","관심 없는 편이다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","5만 원 이상 ~ 8만 원 미만","옷만 둘러보고 사는 것으로 충분하다","구매한 옷의 무료 수선·재염색"],["20대","최근 1년 안에 제주를 여행했다","가격, 디자인·스타일","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","자주 입거나 쓴다","3만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기","제주에 다시 갈 일이 있어서"],["30대","1년보다 전에 제주를 여행했다","소재와 품질","전혀 관심 없다","잘 모르겠다","여행지에서 옷이나 기념품을 산 적이 없다","가격과 관계없이 사지 않을 것 같다","옷만 둘러보고 사는 것으로 충분하다","구매한 옷의 무료 수선·재염색"],["40대","1년보다 전에 제주를 여행했다","오래 입을 수 있는 튼튼함, 입었을 때의 편안함","보통이다","새 옷 같은 색이 유지되는 편이 좋다","가끔 입거나 쓴다","8만 원 이상 ~ 12만 원 미만","천연 염색(감물염색) 체험","다시 찾을 이유가 특별히 없다"],["20대","1년보다 전에 제주를 여행했다","디자인·스타일","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","거의 입거나 쓰지 않는다","8만 원 이상 ~ 12만 원 미만","바지 밑단 줄이기 등 현장 수선","염색 체험을 다시 하고 싶어서"],["20대","최근 1년 안에 제주를 여행했다","가격","관심 있는 편이다","크게 상관없다","가끔 입거나 쓴다","3만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기, 천연 염색(감물염색) 체험","계절 한정 신제품"],["20대","최근 1년 안에 제주를 여행했다","가격","관심 있는 편이다","크게 상관없다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","다른 손님이 오래 입은 옷 구경하기, 천연 염색(감물염색) 체험","계절 한정 신제품"],["30대","1년보다 전에 제주를 여행했다","소재와 품질, 디자인·스타일","보통이다","크게 상관없다","거의 입거나 쓰지 않는다","3만 원 이상 ~ 5만 원 미만","천연 염색(감물염색) 체험","구매한 옷의 무료 수선·재염색"],["50대 이상","최근 1년 안에 제주를 여행했다","브랜드가 가진 이야기나 가치, 소재와 품질","보통이다","새 옷 같은 색이 유지되는 편이 좋다","거의 입거나 쓰지 않는다","5만 원 이상 ~ 8만 원 미만","천연 염색(감물염색) 체험","구매한 옷의 무료 수선·재염색"],["20대","제주에 살고 있다","소재와 품질, 브랜드가 가진 이야기나 가치","관심 있는 편이다","시간이 지날수록 멋이 생겨 좋다","거의 입거나 쓰지 않는다","3만 원 이상 ~ 5만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기","구매한 옷의 무료 수선·재염색"],["30대","1년보다 전에 제주를 여행했다","입었을 때의 편안함, 디자인·스타일","보통이다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","천연 염색(감물염색) 체험, 바지 밑단 줄이기 등 현장 수선","제주에 다시 갈 일이 있어서"],["30대","최근 1년 안에 제주를 여행했다","입었을 때의 편안함","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","거의 입거나 쓰지 않는다","8만 원 이상 ~ 12만 원 미만","바지 밑단 줄이기 등 현장 수선, 다른 손님이 오래 입은 옷 구경하기","계절 한정 신제품"],["10대","아직 제주에 가 본 적이 없다","디자인·스타일","보통이다","크게 상관없다","거의 입거나 쓰지 않는다","3만 원 이상 ~ 5만 원 미만","천연 염색(감물염색) 체험","내가 입은 옷 사진이 매장에 전시되는 것"],["40대","최근 1년 안에 제주를 여행했다","디자인·스타일, 입었을 때의 편안함","보통이다","크게 상관없다","자주 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","옷만 둘러보고 사는 것으로 충분하다","계절 한정 신제품, 제주에 다시 갈 일이 있어서"],["50대 이상","제주에 살고 있다","소재와 품질, 오래 입을 수 있는 튼튼함","관심 있는 편이다","크게 상관없다","가끔 입거나 쓴다","5만 원 이상 ~ 8만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기","구매한 옷의 무료 수선·재염색, 계절 한정 신제품"],["20대","1년보다 전에 제주를 여행했다","디자인·스타일","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","5만 원 이상 ~ 8만 원 미만","천연 염색(감물염색) 체험, 지역 농장·카페와 함께 만든 소품 구경하기","염색 체험을 다시 하고 싶어서, 내가 입은 옷 사진이 매장에 전시되는 것"],["20대","아직 제주에 가 본 적이 없다","입었을 때의 편안함, 디자인·스타일","관심 있는 편이다","잘 모르겠다","자주 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","천연 염색(감물염색) 체험, 다른 손님이 오래 입은 옷 구경하기","계절 한정 신제품"],["30대","최근 1년 안에 제주를 여행했다","디자인·스타일, 소재와 품질","관심 있는 편이다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","바지 밑단 줄이기 등 현장 수선","구매한 옷의 무료 수선·재염색, 계절 한정 신제품"],["30대","최근 1년 안에 제주를 여행했다","입었을 때의 편안함, 소재와 품질","관심 있는 편이다","시간이 지날수록 멋이 생겨 좋다","자주 입거나 쓴다","8만 원 이상 ~ 12만 원 미만","천연 염색(감물염색) 체험","구매한 옷의 무료 수선·재염색"],["30대","제주에 살고 있다","입었을 때의 편안함, 소재와 품질","보통이다","시간이 지날수록 멋이 생겨 좋다","여행지에서 옷이나 기념품을 산 적이 없다","5만 원 이상 ~ 8만 원 미만","천연 염색(감물염색) 체험, 다른 손님이 오래 입은 옷 구경하기","계절 한정 신제품"],["40대","제주에 살고 있다","디자인·스타일, 소재와 품질","보통이다","크게 상관없다","여행지에서 옷이나 기념품을 산 적이 없다","5만 원 이상 ~ 8만 원 미만","천연 염색(감물염색) 체험","구매한 옷의 무료 수선·재염색"],["30대","1년보다 전에 제주를 여행했다","오래 입을 수 있는 튼튼함, 소재와 품질","보통이다","크게 상관없다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기","제주에 다시 갈 일이 있어서"],["30대","1년보다 전에 제주를 여행했다","가격, 입었을 때의 편안함","전혀 관심 없다","새 옷 같은 색이 유지되는 편이 좋다","여행지에서 옷이나 기념품을 산 적이 없다","3만 원 미만","옷만 둘러보고 사는 것으로 충분하다","다시 찾을 이유가 특별히 없다"],["30대","최근 1년 안에 제주를 여행했다","소재와 품질, 입었을 때의 편안함","관심 있는 편이다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","8만 원 이상 ~ 12만 원 미만","바지 밑단 줄이기 등 현장 수선, 지역 농장·카페와 함께 만든 소품 구경하기","구매한 옷의 무료 수선·재염색"],["30대","최근 1년 안에 제주를 여행했다","입었을 때의 편안함","관심 있는 편이다","크게 상관없다","거의 입거나 쓰지 않는다","8만 원 이상 ~ 12만 원 미만","천연 염색(감물염색) 체험, 다른 손님이 오래 입은 옷 구경하기","계절 한정 신제품"],["20대","최근 1년 안에 제주를 여행했다","가격","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","자주 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기","내가 입은 옷 사진이 매장에 전시되는 것"],["30대","제주에 살고 있다","오래 입을 수 있는 튼튼함, 브랜드가 가진 이야기나 가치","관심 있는 편이다","새 옷 같은 색이 유지되는 편이 좋다","여행지에서 옷이나 기념품을 산 적이 없다","3만 원 이상 ~ 5만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기, 바지 밑단 줄이기 등 현장 수선","구매한 옷의 무료 수선·재염색, 계절 한정 신제품"],["20대","아직 제주에 가 본 적이 없다","디자인·스타일, 가격","보통이다","잘 모르겠다","거의 입거나 쓰지 않는다","3만 원 미만","다른 손님이 오래 입은 옷 구경하기","제주에 다시 갈 일이 있어서"],["10대","최근 1년 안에 제주를 여행했다","가격","관심 있는 편이다","크게 상관없다","거의 입거나 쓰지 않는다","3만 원 미만","천연 염색(감물염색) 체험","다시 찾을 이유가 특별히 없다"],["30대","제주에 살고 있다","오래 입을 수 있는 튼튼함","관심 있는 편이다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","옷만 둘러보고 사는 것으로 충분하다","염색 체험을 다시 하고 싶어서, 계절 한정 신제품"],["30대","1년보다 전에 제주를 여행했다","입었을 때의 편안함, 가격","보통이다","새 옷 같은 색이 유지되는 편이 좋다","거의 입거나 쓰지 않는다","5만 원 이상 ~ 8만 원 미만","옷만 둘러보고 사는 것으로 충분하다","제주에 다시 갈 일이 있어서"],["10대","1년보다 전에 제주를 여행했다","가격","보통이다","새 옷 같은 색이 유지되는 편이 좋다","거의 입거나 쓰지 않는다","3만 원 이상 ~ 5만 원 미만","천연 염색(감물염색) 체험","다시 찾을 이유가 특별히 없다"],["30대","아직 제주에 가 본 적이 없다","가격","전혀 관심 없다","새 옷 같은 색이 유지되는 편이 좋다","거의 입거나 쓰지 않는다","3만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기","제주에 다시 갈 일이 있어서"],["20대","아직 제주에 가 본 적이 없다","디자인·스타일","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","자주 입거나 쓴다","8만 원 이상 ~ 12만 원 미만","천연 염색(감물염색) 체험","내가 입은 옷 사진이 매장에 전시되는 것"],["20대","아직 제주에 가 본 적이 없다","입었을 때의 편안함, 가격","관심 있는 편이다","크게 상관없다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","천연 염색(감물염색) 체험","내가 입은 옷 사진이 매장에 전시되는 것"],["40대","1년보다 전에 제주를 여행했다","입었을 때의 편안함, 소재와 품질","전혀 관심 없다","잘 모르겠다","거의 입거나 쓰지 않는다","3만 원 미만","옷만 둘러보고 사는 것으로 충분하다","다시 찾을 이유가 특별히 없다"],["40대","1년보다 전에 제주를 여행했다","브랜드가 가진 이야기나 가치, 소재와 품질","관심 있는 편이다","새 옷 같은 색이 유지되는 편이 좋다","가끔 입거나 쓴다","5만 원 이상 ~ 8만 원 미만","바지 밑단 줄이기 등 현장 수선, 지역 농장·카페와 함께 만든 소품 구경하기","제주에 다시 갈 일이 있어서, 구매한 옷의 무료 수선·재염색"],["20대","최근 1년 안에 제주를 여행했다","브랜드가 가진 이야기나 가치, 입었을 때의 편안함","관심 있는 편이다","시간이 지날수록 멋이 생겨 좋다","자주 입거나 쓴다","8만 원 이상 ~ 12만 원 미만","천연 염색(감물염색) 체험","계절 한정 신제품, 내가 입은 옷 사진이 매장에 전시되는 것"],["20대","1년보다 전에 제주를 여행했다","가격, 디자인·스타일","보통이다","크게 상관없다","자주 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","옷만 둘러보고 사는 것으로 충분하다","계절 한정 신제품"],["30대","아직 제주에 가 본 적이 없다","소재와 품질, 입었을 때의 편안함","관심 있는 편이다","시간이 지날수록 멋이 생겨 좋다","거의 입거나 쓰지 않는다","3만 원 이상 ~ 5만 원 미만","바지 밑단 줄이기 등 현장 수선, 천연 염색(감물염색) 체험","계절 한정 신제품, 구매한 옷의 무료 수선·재염색"],["50대 이상","제주에 살고 있다","브랜드가 가진 이야기나 가치","매우 관심 있다","크게 상관없다","여행지에서 옷이나 기념품을 산 적이 없다","5만 원 이상 ~ 8만 원 미만","바지 밑단 줄이기 등 현장 수선","계절 한정 신제품"],["40대","제주에 살고 있다","디자인·스타일","보통이다","크게 상관없다","여행지에서 옷이나 기념품을 산 적이 없다","5만 원 이상 ~ 8만 원 미만","천연 염색(감물염색) 체험","구매한 옷의 무료 수선·재염색, 염색 체험을 다시 하고 싶어서"],["20대","최근 1년 안에 제주를 여행했다","소재와 품질","매우 관심 있다","크게 상관없다","자주 입거나 쓴다","8만 원 이상 ~ 12만 원 미만","바지 밑단 줄이기 등 현장 수선","계절 한정 신제품"],["10대","최근 1년 안에 제주를 여행했다","가격","관심 있는 편이다","새 옷 같은 색이 유지되는 편이 좋다","여행지에서 옷이나 기념품을 산 적이 없다","3만 원 미만","옷만 둘러보고 사는 것으로 충분하다","계절 한정 신제품"],["20대","아직 제주에 가 본 적이 없다","디자인·스타일","보통이다","크게 상관없다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","다른 손님이 오래 입은 옷 구경하기, 천연 염색(감물염색) 체험","제주에 다시 갈 일이 있어서"],["30대","아직 제주에 가 본 적이 없다","소재와 품질, 가격","전혀 관심 없다","새 옷 같은 색이 유지되는 편이 좋다","거의 입거나 쓰지 않는다","3만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기","제주에 다시 갈 일이 있어서"],["30대","최근 1년 안에 제주를 여행했다","입었을 때의 편안함","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기, 바지 밑단 줄이기 등 현장 수선","계절 한정 신제품"],["50대 이상","제주에 살고 있다","입었을 때의 편안함, 디자인·스타일","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","거의 입거나 쓰지 않는다","3만 원 이상 ~ 5만 원 미만","지역 농장·카페와 함께 만든 소품 구경하기, 천연 염색(감물염색) 체험","다시 찾을 이유가 특별히 없다"],["20대","최근 1년 안에 제주를 여행했다","브랜드가 가진 이야기나 가치","매우 관심 있다","시간이 지날수록 멋이 생겨 좋다","가끔 입거나 쓴다","3만 원 이상 ~ 5만 원 미만","천연 염색(감물염색) 체험, 바지 밑단 줄이기 등 현장 수선","계절 한정 신제품"]];
+const IND = [
+  { k: "vin",  name: "빈티지·워크웨어에 관심", sub: "4번 매우·편이다", f: r => ["매우 관심 있다","관심 있는 편이다"].includes(r[3]) },
+  { k: "fade", name: "색이 옅어지면 멋이 생겨 좋다", sub: "5번", f: r => r[4] === "시간이 지날수록 멋이 생겨 좋다" },
+  { k: "p5",   name: "스웨트셔츠에 5만 원 이상", sub: "7번", f: r => /^(5만|8만|12만)/.test(r[6]) },
+  { k: "use",  name: "여행지 옷을 자주·가끔 씀", sub: "6번", f: r => ["자주 입거나 쓴다","가끔 입거나 쓴다"].includes(r[5]) },
+  { k: "dye",  name: "감물염색 체험을 해 보고 싶다", sub: "8번", f: r => r[7].includes("천연 염색") },
+  { k: "fix",  name: "무료 수선·재염색 때문에 재방문", sub: "9번", f: r => r[8].includes("무료 수선") },
+  { k: "new",  name: "계절 한정 신제품 때문에 재방문", sub: "9번", f: r => r[8].includes("계절 한정") },
+];
+const BASIS = {
+  rel: { title: "제주와의 관계로 나눔", skip: [], groups: [
+      ["제주 거주민", "거주민", r => r[1] === "제주에 살고 있다"],
+      ["최근 1년 여행", "최근 여행", r => r[1] === "최근 1년 안에 제주를 여행했다"],
+      ["1년보다 전 여행", "예전 여행", r => r[1] === "1년보다 전에 제주를 여행했다"],
+      ["아직 안 가 봄", "미방문", r => r[1] === "아직 제주에 가 본 적이 없다"]],
+    analysis: [
+      "<b>최근 1년 안에 여행한 17명이 가장 적극적입니다.</b> 빈티지 관심이 88%로 다른 유형(20~67%)보다 크게 높고, 계절 한정 신제품 때문에 다시 오겠다는 비율도 65%로 가장 높습니다.",
+      "<b>제주 거주민</b>은 여행지 옷을 쓰는 비율이 22%로 낮지만, 무료 수선(56%)과 신제품(56%)이라는 재방문 이유가 뚜렷해 동네 단골이 될 수 있습니다. <b>아직 안 가 본 9명</b>은 염색 체험 67%가 가장 높아, 체험이 첫 방문의 계기가 됩니다."
+    ] },
+  age: { title: "연령대로 나눔", skip: [], groups: [
+      ["10대", r => r[0] === "10대"],
+      ["20대", r => r[0] === "20대"],
+      ["30대", r => r[0] === "30대"],
+      ["40대 이상", r => ["40대","50대 이상"].includes(r[0])]],
+    analysis: [
+      "<b>20대는 빈티지 관심(81%)과 여행지 옷 사용(81%)이 가장 높지만</b>, 5만 원 이상을 내겠다는 사람은 31%입니다.",
+      "<b>40대 이상은 빈티지 관심이 33%로 낮은데도 5만 원 이상 지불 의향이 75%로 가장 높고</b>, 무료 수선 재방문(50%)도 많이 꼽았습니다. 20대에게는 체험과 신제품, 40대 이상에게는 품질과 수선으로 다가가는 편이 좋습니다."
+    ] },
+  vin: { title: "빈티지 관심도(4번)로 나눔", skip: ["vin"], groups: [
+      ["관심 있음", r => ["매우 관심 있다","관심 있는 편이다"].includes(r[3])],
+      ["보통", r => r[3] === "보통이다"],
+      ["관심 없음", r => ["관심 없는 편이다","전혀 관심 없다"].includes(r[3])]],
+    analysis: [
+      "<b>관심 있는 28명</b>은 색 변화를 좋게 보고(57%), 계절 한정 신제품 때문에 다시 오겠다는 비율(57%)도 높습니다.",
+      "눈에 띄는 것은 <b>‘보통’ 15명의 염색 체험 희망이 67%</b>로 관심층(46%)보다 높다는 점입니다. 체험이 관심을 키우는 입구가 될 수 있습니다. 관심 없는 7명은 염색 체험과 신제품을 한 명도 고르지 않았습니다."
+    ] },
+};
+function renderCompare() {
+  const host = document.getElementById("cmp");
+  Object.entries(BASIS).forEach(([key, b], bi) => {
+    const groups = b.groups.map(g => { const [name, short, f] = g.length === 3 ? g : [g[0], g[0], g[1]]; const i = b.groups.indexOf(g);
+      const rows = RAW.filter(f);
+      return { name, short, n: rows.length, rows, color: `var(--series-${i + 1})` };
+    });
+    const panel = document.createElement("div");
+    panel.className = "cmp-panel"; panel.dataset.k = key; panel.hidden = bi !== 0;
+    const inds = IND.filter(ind => !b.skip.includes(ind.k));
+    panel.innerHTML = `<h3 class="ptitle">${esc(b.title)}</h3>
+      <div class="cmp-legend">${groups.map(g => `<span><i style="background:${g.color}"></i>${esc(g.name)}<span class="n">${g.n}명</span></span>`).join("")}</div>
+      <div class="cmp-grid">${inds.map(ind => {
+        const vals = groups.map(g => { const c = g.rows.filter(ind.f).length; return { g, c, p: g.n ? Math.round(c / g.n * 100) : 0 }; });
+        const top = Math.max(...vals.map(v => v.p));
+        return `<div class="ind"><h4>${esc(ind.name)}<small>${esc(ind.sub)}</small></h4>${vals.map(v => `
+          <div class="gbar hit${v.p === top && top > 0 ? " top" : ""}" data-tip="<b>${esc(v.g.name)}</b> · ${esc(ind.name)}<br>${v.g.n}명 중 ${v.c}명 (${v.p}%)">
+            <span class="gl">${esc(v.g.short)}</span>
+            <span class="gt"><span class="gb" style="width:${v.p * 0.78}%;background:${v.g.color}"></span><span class="gv"><b>${v.p}%</b> ${v.c}/${v.g.n}</span></span>
+          </div>`).join("")}</div>`;
+      }).join("")}</div>
+      <div class="analysis">${b.analysis.map(p => `<p>${p}</p>`).join("")}</div>
+      <p class="cmp-note">※ 유형 안에서의 비율입니다. ${groups.filter(g => g.n < 10).map(g => `${esc(g.name)}(${g.n}명)`).join(", ")}처럼 인원이 적은 유형은 한두 명에 따라 비율이 크게 달라지니 참고용으로 봐 주세요.</p>`;
+    panel.querySelectorAll(".gbar").forEach(el => tipOn(el, el.dataset.tip));
+    host.appendChild(panel);
+  });
+  document.querySelectorAll(".seg button").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    document.querySelectorAll(".cmp-panel").forEach(p => p.hidden = p.dataset.k !== btn.dataset.k);
+  }));
+}
+renderCompare();
+document.getElementById("pdfBtn").addEventListener("click", () => {
+  const prev = document.title;
+  document.title = "제주로컬의류_인식설문리포트";
+  window.print();
+  setTimeout(() => { document.title = prev; }, 500);
+});
+
+const RENDER = { hbars, cols, donut, div, themes };
+SECTIONS.forEach(sec => {
+  if (sec.part) { const h = document.createElement("h2"); h.className = "part"; h.textContent = sec.part; root.appendChild(h); return; }
+  const s = document.createElement("section"); s.className = "q"; s.id = sec.id;
+  s.innerHTML = `<div class="q-head"><h3>${esc(sec.title)}</h3><span class="type">${esc(sec.type)}</span></div><div class="chart"></div>`;
+  s.querySelector(".chart").appendChild(RENDER[sec.chart](sec));
+  const a = document.createElement("div"); a.className = "analysis";
+  a.innerHTML = sec.analysis.map(p => `<p>${p}</p>`).join("");
+  s.appendChild(a);
+  if (sec.chart !== "themes") {
+    const rows = sec.chart === "div" ? [...sec.data.map(d => [d[0], d[1]]), ...(sec.extra ? [sec.extra] : [])] : sec.data;
+    s.insertAdjacentHTML("beforeend", table(rows));
+  }
+  root.appendChild(s);
+});
+</script>
+</body>
+</html>
