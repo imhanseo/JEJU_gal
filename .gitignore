@@ -1,0 +1,26 @@
+# AI 연결 설정. 올리는 것은 예시 파일(config.example.js)뿐이다
+config.js
+config.local.js
+
+# 이용 열쇠(API 키)와 비밀번호가 들어갈 수 있는 파일
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials*.json
+service-account*.json
+.claude/settings.local.json
+
+# 나중에 중계 서버를 만들 때 생기는 폴더
+node_modules/
+.wrangler/
+.vercel/
+.netlify/
+
+# 테스트 서버가 주고받는 임시 파일
+test-server/queue/
