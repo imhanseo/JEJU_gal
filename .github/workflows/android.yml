@@ -26,8 +26,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
+      # Android 도구는 GitHub 서버(ubuntu-latest)에 이미 깔려 있다
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
