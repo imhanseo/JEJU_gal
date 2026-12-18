@@ -14,7 +14,6 @@
 - 커밋과 푸시는 사용자가 요청할 때만 한다. 푸시 전에 키, 토큰, 비밀번호가 없는지 점검한다.
 - `config.js`, `.env`, 서명 키(`*.jks`, `*.keystore`, `keystore.properties`), `test-server/data/`(가입자와 기록)는 절대 올리지 않는다. `.gitignore`에 막혀 있다.
 - Supabase 관리자용 키(service_role)는 어디에도 넣지 않는다. 화면 코드에는 공개용 키만 쓴다.
-- 브랜드북(`brandbook.html`, `갈GAL_브랜드북.pdf`)과 3D 팝업(`popup.html`, `popup-assets.js`)은 사용자가 지금까지 올리지 않기로 했다. 올릴지는 사용자에게 묻는다.
 - 1년 뒤 미리보기의 네 칸 사진은 자르지 않고 한 장 그대로 보여 준다.
 - 기획서를 고칠 때는 바뀐 부분에 ‘N일차 반영’처럼 표시한다.
 
