@@ -5,6 +5,8 @@ window.GAL_CONFIG={
   ai:{
     connected:false,   // false: 연결 안 함 (기본 코디를 보여 준다) / true: 연결함
     endpoint:'',       // 중계 서버 주소. 열쇠는 이 서버가 보관한다
+    chatEndpoint:'',   // 상담 챗봇이 묻는 중계 서버 주소. 비어 있으면 정해 둔 규칙으로 답한다
+    chatTimeoutMs:20000, // 상담 답을 기다리는 시간. 넘으면 규칙으로 답한다
     timeoutMs:15000    // 이 시간(1000 = 1초) 안에 답이 없으면 기본 코디를 보여 준다
   }
 };

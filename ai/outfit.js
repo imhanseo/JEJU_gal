@@ -7,7 +7,7 @@ const limits={'3만 원까지':30000,'5만 원까지':50000,'상관없음':Infin
 /* 예산 안에 확실히 드는 상품만 남긴다 */
 const allowed=budget=>{const top=limits[budget]??Infinity;return products.filter(p=>p.kind!=='acc').filter(p=>top===Infinity||(p.max!==null&&p.max<=top))};
 
-/* AI에게 보낼 요청. 고정 지시(prompts/system-prompt.md)는 중계 서버가 붙인다 */
+/* AI에게 보낼 요청. 고정 지시(prompts/outfit-prompt.md)는 중계 서버가 붙인다 */
 const request=input=>{const list=allowed(input.budget),ids=list.map(p=>p.id);
   return{feature:'outfit',
     input:{usual:input.usual,when:input.when,budget:input.budget,before:input.before||[]},

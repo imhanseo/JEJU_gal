@@ -152,6 +152,51 @@ footer .info{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}footer .info
   footer .info{grid-template-columns:minmax(0,1fr);gap:18px}
   .room .cap{padding:20px 18px}.room img{height:74vw}
 }
+/* 옷 고르기 상담: 저장된 정보로만 답하는 대화창 */
+.chatopen{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:30;display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 20px 6px 6px;border:2px solid var(--oat);border-radius:2px;background:var(--stone);color:#fff;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.chatopen:hover{background:var(--stone2)}.chatopen i,.chathead i{display:grid;place-items:center;flex:none;width:42px;height:42px;background:var(--gam);font:24px/1 var(--title);font-style:normal;color:#fff}
+.chatting .chatopen{display:none}
+#chat{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:40;display:flex;flex-direction:column;width:min(420px,calc(100vw - 28px));height:min(680px,calc(100vh - 96px));background:var(--stone);border:2px solid var(--oat);box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.chathead{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;background:var(--gam);color:#fff}.chathead div{flex:1}.chathead h2{font-size:24px}.chathead small{display:block;margin-top:2px;font-size:13px;opacity:.88}
+#chatx{flex:none;width:46px;height:46px;border:2px solid rgba(255,255,255,.65);border-radius:2px;background:none;color:#fff;font-size:24px;line-height:1}#chatx:hover{background:rgba(0,0,0,.2)}
+#chatlog{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px 14px;overflow-y:auto;overscroll-behavior:contain}
+.msg{max-width:90%}.msg>p{padding:11px 14px;font-size:16px;line-height:1.55}
+.msg.bot{align-self:flex-start}.msg.bot>p{background:var(--oat);color:var(--stone)}
+.msg.you{align-self:flex-end}.msg.you>p{background:var(--stone2);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button,.chipgo{display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border:2px solid #8e8270;border-radius:2px;background:none;color:inherit;font-size:15px;font-weight:500;text-decoration:none;text-align:left}
+.chips button:hover{border-color:var(--oat)}.chipgo{margin-top:10px;border-color:var(--green);color:var(--green)}.chips .chipgo{margin-top:0}.chipgo:hover{background:rgba(179,184,95,.14)}
+.chatcards{display:grid;gap:8px;margin-top:10px}.chatcards article{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;padding:8px;background:var(--stone2)}
+.chatcards figure{aspect-ratio:1;background-repeat:no-repeat}.chatcards figure img{height:100%}
+.chatcards h4{margin:0;font-size:16px;line-height:1.35}.chatcards strong{display:block;font-size:15px}.chatcards p{font-size:14px;line-height:1.45;color:var(--dim)}
+#chatform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#chatin{flex:1;min-height:50px;padding:10px 12px;border:2px solid #8e8270;border-radius:2px;background:var(--stone2);color:inherit;font:inherit}#chatin::placeholder{color:var(--dim);opacity:1}
+#chatform .btn{min-height:50px;padding:8px 18px}
+.chatnote{padding:0 12px 12px;font-size:13px;color:var(--dim)}
+.dots::after{content:"";animation:dots 1.2s steps(4) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+#chatform .btn:disabled{opacity:.55;cursor:wait}
+@media(max-width:620px){#chat{inset:0;width:auto;height:auto;border:0}footer{padding-bottom:100px}}
+
+/* 로그인과 내 기록: 테스트 서버가 있을 때만 보인다 */
+#acct{width:min(520px,calc(100vw - 28px));padding:clamp(22px,4vw,36px);border:2px solid var(--oat);border-radius:2px;background:var(--stone);color:var(--oat)}
+#acct::backdrop{background:rgba(10,9,8,.72)}#acct h2{font-size:30px;margin-bottom:18px}
+.acctpick{display:grid;gap:12px}.acctpick button{display:grid;gap:6px;padding:18px 20px;border:2px solid #8e8270;border-radius:2px;background:var(--stone2);color:inherit;text-align:left}
+.acctpick button:hover,.acctpick button:focus-visible{border-color:var(--green)}.acctpick b{font:22px/1.2 var(--title)}.acctpick span{color:var(--dim);line-height:1.5}
+.accttab{display:flex;gap:8px;margin-bottom:8px}.accttab button{flex:1;min-height:46px;border:2px solid #8e8270;border-radius:2px;background:none;color:inherit;font-weight:700}.accttab [aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#1b1a12}
+#acct input{width:100%;min-height:50px;padding:10px 12px;border:2px solid #8e8270;border-radius:2px;background:var(--stone2);color:inherit;font:inherit}#acct .q{display:block;margin:16px 0 6px}
+#acct .small{margin-top:12px}#acct .go{margin-top:18px}
+.like{display:none}.acct .like{display:inline-flex;align-items:center;min-height:42px;margin-top:10px;padding:6px 14px;border:2px solid #8e8270;border-radius:2px;background:none;color:inherit;font-weight:700}
+.acct .like[aria-pressed="true"]{border-color:var(--green);color:var(--green)}
+#records{margin-bottom:34px}.rechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px}.rechead p{color:var(--dim)}
+.rechead .txt{padding:0;border:0;background:none;color:var(--oat);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reclist{list-style:none;display:grid;gap:10px;margin-top:18px;padding:0}.reclist li{background:var(--stone2)}
+.rechd{display:grid;gap:4px;width:100%;padding:16px 18px;border:0;background:none;color:inherit;text-align:left}.rechd:hover{background:rgba(255,255,255,.04)}
+.rechd small{color:var(--dim)}.rechd b{font-size:18px}.rechd span{color:var(--dim)}.rechd[aria-expanded="true"]{border-bottom:1px solid var(--line)}
+.recbody{display:grid;gap:14px;padding:16px 18px 20px}.recbody dl{display:grid;gap:8px}.recbody dt{color:var(--dim);font-size:14px}.recbody .go{margin-top:4px}
+.recyear{display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:18px;align-items:start}.recyear img{width:100%}
+.recitems{list-style:none;display:grid;gap:6px;padding:0}.recitems li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--stone)}
+.recnone{margin-top:18px;padding:18px;background:var(--stone2);color:var(--dim)}
+@media(max-width:620px){.recyear{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -238,7 +283,7 @@ footer .info{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}footer .info
 
 <!-- 4. 옷과 소품 -->
 <section class="view" id="shop">
-  <div class="band" style="padding-bottom:40px"><div class="in"><h1 tabindex="-1">오래 입을 것만<br>만든다</h1><p class="lead">새 옷일 때보다 1년 뒤가 멋있는 옷. 그리고 부담 없이 시작하는 소품.</p></div></div>
+  <div class="band" style="padding-bottom:40px"><div class="in"><h1 tabindex="-1">오래 입을 것만<br>만든다</h1><p class="lead">새 옷일 때보다 1년 뒤가 멋있는 옷. 그리고 부담 없이 시작하는 소품.</p><div class="go"><button class="btn line" type="button" data-chat>상담으로 고르기</button></div></div></div>
   <section class="band" id="outfit"><div class="in"><h2>입던 옷에 맞춰 본다</h2><p class="lead">평소 입는 옷을 적어 주세요. 어울리는 옷과 소품을 골라 입는 법까지 알려 드려요.</p>
     <form class="two" id="ask" novalidate>
       <div>
@@ -265,15 +310,25 @@ footer .info{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}footer .info
 <section class="view" id="me">
   <div class="done" id="done" role="status" hidden><div class="in"><b>예약이 완료됐어요</b>화면을 미리 보는 예약이라 실제 매장에는 접수되지 않았어요.</div></div>
   <div class="band"><div class="in"><h1 tabindex="-1">내 정보</h1>
+    <section id="records" aria-live="polite"></section>
     <div class="two meg"><div id="ticket"></div>
       <div><div class="panel"><h3>계절 한정 출시 알림</h3><p id="bellst" style="margin:6px 0 18px"></p><button class="btn line" type="button" data-bell></button></div>
         <div class="panel"><h3>여행 전에</h3><p style="margin:6px 0 18px">무엇을 입어 볼지 미리 골라 두세요.</p><a class="btn line" href="#shop">여행 전에 옷 구경하기</a></div></div></div>
-    <p class="small dim" style="margin-top:22px">예약과 알림은 지금 쓰는 이 브라우저에만 저장돼요. 알림은 아직 발송되지 않아요.</p>
+    <p class="small dim" style="margin-top:22px">예약과 알림은 로그인과 상관없이 지금 쓰는 이 브라우저에만 저장돼요. 알림은 아직 발송되지 않아요.</p>
   </div></div></section>
 </main>
 
 <footer><div class="in"><dl class="info"><div><dt>오시는 길</dt><dd>제주, 자세한 위치 준비 중</dd></div><div><dt>여는 시간</dt><dd>정하고 있어요</dd></div><div><dt>문의</dt><dd>준비 중</dd></div></dl>
   <p class="note">갈 GAL은 준비 중인 브랜드예요. 사진은 AI로 만든 이미지이고, 상품과 가격은 바뀔 수 있어요.</p></div></footer>
+
+<!-- 옷 고르기 상담 -->
+<button class="chatopen" id="chatopen" type="button" aria-controls="chat" aria-expanded="false"><i aria-hidden="true">갈</i>옷 고르기 상담</button>
+<section id="chat" role="dialog" aria-labelledby="chattitle" hidden>
+  <header class="chathead"><i aria-hidden="true">갈</i><div><h2 id="chattitle">옷 고르기 상담</h2><small>갈 GAL에 저장된 정보로만 답해요</small></div><button id="chatx" type="button" aria-label="상담 닫기">×</button></header>
+  <div id="chatlog" role="log" aria-live="polite"></div>
+  <form id="chatform"><label class="away" for="chatin">질문</label><input id="chatin" maxlength="120" autocomplete="off" placeholder="예: 5만 원 이하로 뭐 있어요?"><button class="btn" type="submit">보내기</button></form>
+  <p class="chatnote"><span id="chatmode"></span> 가격과 상품만 확정이고, 소재와 크기는 예정이에요.</p>
+</section>
 
 <script src="config.js"></script>
 <script src="ai/materials.js"></script>
@@ -296,7 +351,7 @@ $('rp').onclick=()=>room(r-1);$('rx').onclick=()=>room(r+1);room(0);
 
 /* 상품: ai/materials.js에서 읽는다 */
 const {products}=window.GAL_MATERIALS,cut=([f,[W,H],[x,y,w,h]])=>`background-image:url(images/${f}.jpg);background-size:${W/w*100}% ${H/h*100}%;background-position:${x/(W-w)*100}% ${y/(H-h)*100}%`;
-const card=p=>`<article>${p.pic[1]?`<figure role="img" aria-label="${p.name}" style="${cut(p.pic)}"></figure>`:`<figure><img src="images/${p.pic[0]}.jpg" alt="${p.alt}"></figure>`}<h3>${p.name}</h3><strong>${p.price}</strong><p>${p.text}</p>${p.after?`<p class="dim">1년 뒤: ${p.after}</p>`:""}</article>`;
+const card=p=>`<article>${p.pic[1]?`<figure role="img" aria-label="${p.name}" style="${cut(p.pic)}"></figure>`:`<figure><img src="images/${p.pic[0]}.jpg" alt="${p.alt}"></figure>`}<h3>${p.name}</h3><strong>${p.price}</strong><p>${p.text}</p>${p.after?`<p class="dim">1년 뒤: ${p.after}</p>`:""}<button class="like" type="button" data-like="${p.id}" aria-pressed="false">찜하기</button></article>`;
 const draw=max=>{$("small").innerHTML=products.filter(p=>p.kind==="small"&&p.max<=max).map(card).join("")};
 $("wear").innerHTML=products.filter(p=>p.kind==="wear").map(card).join("");
 $("acc").innerHTML=products.filter(p=>p.kind==="acc").map(card).join("");
@@ -314,7 +369,7 @@ const ask=async again=>{const usual=$("usual").value.trim(),pick=n=>$$(`#ask inp
   $("askerr").textContent="";if(!usual){$("askerr").textContent="평소 입는 옷을 적어 주세요.";$("usual").focus();return}
   $("askgo").disabled=true;$("answer").innerHTML="<h3>어울리는 옷을 고르고 있어요</h3><p style=\"margin-top:8px\">입던 옷과 맞춰 보는 중이에요. 잠시만 기다려 주세요.</p><div class=\"dyeing\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div>";$("askgo").textContent="고르는 중";show();
   const a=await window.GAL_OUTFIT.suggest({usual,when:pick("when"),budget:pick("budget"),before:again?before:[]});
-  before=a.items||[];answer(a);$("askgo").disabled=false;$("askgo").textContent="코디 받기";show();$("answer").focus({preventScroll:true})};
+  before=a.items||[];answer(a);if(a.items?.length)window.GAL_ACCOUNT?.save('pick',{from:'outfit',cond:`${pick("when")}, ${pick("budget")}`,items:a.items,text:a.title});$("askgo").disabled=false;$("askgo").textContent="코디 받기";show();$("answer").focus({preventScroll:true})};
 $("ask").addEventListener("submit",e=>{e.preventDefault();ask()});
 $("answer").addEventListener("click",e=>{if(e.target.id==="again")ask(true)});
 
@@ -344,7 +399,10 @@ const result=(r,a)=>{const when=[0,3,6,12].map(m=>m?span(m/r.speed.rate)+'쯤':'
    <div class="go"><button class="btn" type="button" data-y="copy">결과 복사하기</button><button class="btn line" type="button" data-y="again">다시 받기</button><button class="btn line" type="button" data-y="edit">입력 바꾸기</button></div>
    <p data-done style="margin-top:12px;font-weight:700"></p><textarea id="yearcopy" readonly hidden aria-label="복사할 결과"></textarea>
    <p class="small dim" style="margin-top:12px">${G.notice} 다시 받으면 예상 모습은 그대로이고 문구만 달라져요.</p><a class="txt" href="#house">갈 하우스에서 비교해 보기</a></div></div>`);
-  O.querySelector('h3').focus({preventScroll:true})};
+  O.querySelector('h3').focus({preventScroll:true});
+  /* 로그인하고 쓰면 처음 받은 결과만 내 기록에 남긴다. ‘다시 받기’는 문구만 바뀌어 남기지 않는다 */
+  const lab=k=>G.questions.find(q=>q.id===k).options.find(o=>o.id===a[k])?.label||'';
+  if(!turn)window.GAL_ACCOUNT?.save('year',{item:a.item,wear:lab('wear'),wash:lab('wash'),work:lab('work'),title:words(r.line),speed:r.speed.name})};
 const start=async()=>{const id=++run,a={...pickd};let r=null;try{r=find(a)}catch{}
   face('<h3 tabindex="-1" style="font-size:24px">1년을 먼저 입어 보는 중이에요</h3><p class="dim" data-wait>입고, 빨고, 다시 입어요.</p><div class="fading" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');say('1년 뒤 모습을 고르고 있어요.');O.querySelector('h3').focus({preventScroll:true});
   const wait=n=>new Promise(d=>setTimeout(d,n)),img=new Image();
@@ -415,5 +473,8 @@ const go=first=>{const el=spots[location.hash.slice(1)]||spots.home,v=el.closest
 addEventListener('hashchange',go);form();go(true);
 }
 </script>
+<script src="data/chat.js"></script>
+<script src="ai/chatbot.js"></script>
+<script src="account.js"></script>
 </body>
 </html>
