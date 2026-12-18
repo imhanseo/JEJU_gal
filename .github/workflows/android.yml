@@ -69,14 +69,30 @@ jobs:
           path: android/out/*.apk
           retention-days: 30
 
+      # 다운로드 주소로 QR코드를 만들고, 다시 읽어 주소가 맞는지 확인한다. 틀리면 여기서 멈춘다
+      - name: QR코드 만들기
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          APK_URL: https://github.com/${{ github.repository }}/releases/latest/download/gal-gal-test.apk
+        run: |
+          sudo apt-get update -qq > /dev/null
+          sudo apt-get install -y -qq qrencode zbar-tools > /dev/null
+          qrencode -l M -s 12 -m 4 -o out/gal-gal-apk-qr.png "$APK_URL"
+          read=$(zbarimg --quiet --raw out/gal-gal-apk-qr.png)
+          echo "QR 주소: $read"
+          test "$read" = "$APK_URL"
+
       - name: Releases에 올리기
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           name: GAL 안드로이드 앱 ${{ github.ref_name }}
-          files: android/out/*.apk
+          files: |
+            android/out/*.apk
+            android/out/gal-gal-apk-qr.png
           body: |
             갈 GAL 홈페이지(https://jejugal.vercel.app)를 앱 화면으로 보여 주는 안드로이드 앱이에요.
             - gal-gal-test.apk: 휴대폰에 바로 설치할 수 있는 시험용 서명 APK
             - 설치할 때 “출처를 알 수 없는 앱” 허용이 필요해요.
             - 앱 안에는 키나 비밀번호가 없어요.
+            - gal-gal-apk-qr.png: 휴대폰 카메라로 찍으면 최신 APK를 내려받는 QR코드
