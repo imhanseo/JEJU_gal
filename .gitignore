@@ -27,3 +27,14 @@ test-server/queue/
 
 # 테스트 서버의 가입자와 기록 (아이디, 비밀번호 해시, 사용 기록)
 test-server/data/
+
+# 안드로이드 앱: 서명 키와 비밀번호, 만들어진 파일은 올리지 않는다
+*.jks
+*.keystore
+keystore.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+*.aab
