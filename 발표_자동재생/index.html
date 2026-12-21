@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈 GAL 발표 · 음성과 함께 재생</title>
+<style>
+:root{--ink:#262422;--paper:#FFFDF8;--sand:#ECE5D6;--gam:#7A4226;--tan:#D9B48C;--olive:#C3D46B;--bark:#4A2716;--stone:#5B5046;--ash:#B9A894}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#141210;color:var(--paper);font-family:"Malgun Gothic","맑은 고딕",sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
+#fit{position:relative;flex:none}
+#stage{position:absolute;left:0;top:0;width:1333px;height:750px;transform-origin:0 0;overflow:hidden;background:var(--ink)}
+.instant,.instant *{transition:none!important;animation:none!important}
+
+/* 슬라이드 */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+.light{background:var(--sand);color:var(--ink)}
+.dark{background:var(--ink);color:var(--paper)}
+.box{position:absolute}
+.a{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.a.left{transform:translateX(-40px)}
+.a.right{transform:translateX(40px)}
+.a.grow{transform:scale(.94)}
+.a.in{opacity:1;transform:none}
+.title{left:70px;top:50px;width:1193px;height:90px;display:flex;align-items:center;font-size:50px;font-weight:700}
+img.box{object-fit:cover;display:block}
+
+/* 1 표지 */
+#s1-bg{left:0;top:0;width:1333px;height:750px;transform:scale(1.12);opacity:0;transition:transform 12s ease-out,opacity 1.2s ease}
+#s1-bg.in{transform:scale(1);opacity:1}
+#s1-dim{left:0;top:0;width:1333px;height:750px;background:rgba(38,36,34,.55)}
+#s1-sub{left:70px;top:405px;font-size:22px;color:var(--tan)}
+#s1-title{left:70px;top:440px;font-size:111px;font-weight:700;line-height:1.3}
+#s1-tag{left:70px;top:595px;font-size:36px}
+
+/* 2 갈옷 */
+.fact .num{position:absolute;left:0;top:0;width:70px;height:70px;border-radius:50%;background:var(--gam);color:var(--paper);font-size:31px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fact h3{position:absolute;left:100px;top:-5px;width:490px;font-size:31px;line-height:1.5}
+.fact p{position:absolute;left:100px;top:46px;width:490px;font-size:21px;line-height:1.45;color:var(--stone)}
+#s2-photo{left:695px;top:175px;width:568px;height:426px}
+#s2-cap{left:695px;top:615px;width:568px;font-size:15px;color:var(--stone)}
+
+/* 3 재해석 */
+#s3-before{left:70px;top:165px;width:507px;height:380px}
+#s3-arrow{left:599px;top:325px;width:60px;height:60px}
+#s3-after1{left:680px;top:165px;width:285px;height:380px}
+#s3-after2{left:983px;top:165px;width:285px;height:380px}
+.lb{font-size:22px;font-weight:700;color:var(--tan)}
+#s3-lb1{left:70px;top:560px}
+#s3-lb2{left:680px;top:560px}
+#s3-line{left:70px;top:620px;font-size:31px}
+#s3-line b{font-weight:700}
+#s3-price{left:70px;top:672px;font-size:21px;color:var(--ash)}
+#s3-after1.zoom,#s3-after2.zoom{transition:transform 6s ease-out,opacity .8s}
+#s3-after1.zoom.in,#s3-after2.zoom.in{transform:scale(1.04)}
+
+/* 4 웹사이트 */
+.card{left:70px;width:790px;height:110px;background:var(--paper);border-radius:8px}
+.card .no{position:absolute;left:30px;top:0;height:110px;display:flex;align-items:center;font-size:39px;font-weight:700;color:var(--gam)}
+.card h3{position:absolute;left:120px;top:15px;font-size:28px}
+.card p{position:absolute;left:120px;top:60px;font-size:21px;color:var(--stone)}
+#s4-btn{left:70px;top:585px;width:360px;height:75px;border-radius:8px;background:var(--gam);color:var(--paper);font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#s4-btn.press{animation:press .9s ease}
+@keyframes press{0%{transform:none}30%{transform:scale(.93);box-shadow:0 0 0 0 rgba(122,66,38,.6)}60%{transform:scale(1.02);box-shadow:0 0 0 18px rgba(122,66,38,0)}100%{transform:none}}
+#s4-url{left:460px;top:585px;width:400px;height:75px;display:flex;flex-direction:column;justify-content:center}
+#s4-url b{font-size:25px;color:var(--gam);text-decoration:underline}
+#s4-url span{font-size:19px;color:var(--stone);border-radius:4px;transition:background .5s,color .5s;padding:2px 0}
+#s4-url.glow span{background:var(--gam);color:var(--paper);padding:2px 8px}
+#s4-shot{left:935px;top:160px;width:300px;height:528px;object-fit:cover;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+
+/* 5 마무리 */
+#s5-photo{left:0;top:0;width:563px;height:750px}
+#s5-head{left:640px;top:150px;width:620px;font-size:44px;font-weight:700;line-height:1.4}
+#s5-copy{left:640px;top:335px;font-size:33px;color:var(--tan)}
+#s5-name{left:640px;top:390px;font-size:83px;font-weight:700}
+#s5-made{left:640px;top:555px;font-size:21px;color:var(--ash)}
+#s5-thanks{left:640px;top:625px;font-size:28px;font-weight:700}
+
+/* 시연: 브라우저 */
+#browser{background:#0f0e0d}
+#frame{position:absolute;left:32px;top:0;width:1269px;height:750px;background:#1b1a19;border-radius:10px 10px 0 0;overflow:hidden}
+#bar{position:absolute;left:0;top:0;right:0;height:36px;background:#2e2b28;display:flex;align-items:center;gap:8px;padding:0 14px}
+#bar i{width:12px;height:12px;border-radius:50%;background:#5b5046;display:block}
+#addr{margin-left:16px;flex:1;height:24px;border-radius:12px;background:#1b1a19;color:#d8d0c2;font-size:14px;display:flex;align-items:center;padding:0 14px}
+#view{position:absolute;left:0;top:36px;width:1269px;height:714px;overflow:hidden}
+#cam{position:absolute;left:0;top:0;width:1269px;height:714px;transform-origin:0 0;transition:transform 1.3s cubic-bezier(.4,.1,.2,1)}
+.shot{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}
+.shot.on{opacity:1}
+#cursor{position:absolute;left:50%;top:60%;width:0;height:0;opacity:0;transition:left .9s cubic-bezier(.4,.1,.2,1),top .9s cubic-bezier(.4,.1,.2,1),opacity .3s;z-index:5}
+#cursor.on{opacity:1}
+#cursor svg{position:absolute;left:-3px;top:-2px;width:30px;height:38px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transform-origin:3px 2px}
+#cursor .ring{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid var(--olive);opacity:0}
+#cursor.click .ring{animation:ring .6s ease-out}
+#cursor.click svg{animation:tap .3s ease}
+@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes tap{50%{transform:scale(.85)}}
+#mark{position:absolute;border:4px solid var(--olive);border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.35);opacity:0;transition:opacity .5s,left .6s,top .6s,width .6s,height .6s;z-index:4;pointer-events:none}
+#mark.on{opacity:1}
+
+/* 자막과 조작 */
+#sub{flex:none;display:flex;align-items:center;gap:16px;background:#1f1d1b;border:1px solid #3a3632;border-radius:8px;padding:12px 20px;min-height:72px}
+#subno{flex:none;font-size:14px;color:var(--ash);width:54px}
+#subtext{font-size:24px;line-height:1.4;color:var(--paper);transition:opacity .25s}
+#ctl{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;color:var(--ash)}
+#ctl button{white-space:nowrap;font:inherit;font-size:14px;color:var(--paper);background:#2e2b28;border:1px solid #4a4540;border-radius:6px;padding:7px 14px;cursor:pointer}
+#ctl button:hover{background:#3a3632}
+#ctl .sp{width:14px}
+#start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(20,18,16,.72)}
+#start button{font:inherit;font-size:34px;font-weight:700;color:var(--paper);background:var(--gam);border:0;border-radius:10px;padding:22px 48px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#start button:hover{background:#8c4c2c}
+#start p{font-size:20px;color:var(--sand)}
+#start[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+ <div id="fit">
+ <div id="stage">
+
+  <section class="slide dark" id="slide1">
+   <img class="box" id="s1-bg" src="img/house.jpg" alt="제주 돌집을 고친 갈 하우스">
+   <div class="box" id="s1-dim"></div>
+   <div class="box a" id="s1-sub">제주 콘텐츠 AI 부트캠프 · 임한서</div>
+   <div class="box a" id="s1-title">갈 GAL</div>
+   <div class="box a" id="s1-tag">제주 갈옷을 매일 입는 빈티지 워크웨어로</div>
+  </section>
+
+  <section class="slide light" id="slide2">
+   <div class="box title a" id="s2-title">제주의 전통 의상, 갈옷</div>
+   <div class="box fact a left" id="s2-f1" style="left:70px;top:185px"><div class="num">1</div><h3>풋감으로 물들인 옷</h3><p>덜 익은 감의 즙으로 무명을 물들이고 햇볕에 말려 색을 냅니다</p></div>
+   <div class="box fact a left" id="s2-f2" style="left:70px;top:345px"><div class="num">2</div><h3>밭에서 입던 작업복</h3><p>질기고 땀이 나도 몸에 잘 붙지 않아, 제주 사람들이 일할 때 입었습니다</p></div>
+   <div class="box fact a left" id="s2-f3" style="left:70px;top:505px"><div class="num">3</div><h3>입을수록 길드는 색</h3><p>햇볕과 손때를 타며 색이 조금씩 변해, 옷마다 다른 모습이 됩니다</p></div>
+   <img class="box a grow" id="s2-photo" src="img/galot.jpg" alt="감물로 물들인 제주 전통 갈옷 저고리와 바지">
+   <div class="box a" id="s2-cap">전통 갈옷 저고리와 바지 | 사진: 국립민속박물관 (공공누리 제1유형)</div>
+  </section>
+
+  <section class="slide dark" id="slide3">
+   <div class="box title a" id="s3-title">전통 의상을, 매일 입는 옷으로</div>
+   <img class="box a left" id="s3-before" src="img/galot.jpg" alt="전통 갈옷">
+   <svg class="box a left" id="s3-arrow" viewBox="0 0 60 60"><path d="M4 21h30V8l22 22-22 22V39H4z" fill="#D9B48C"/></svg>
+   <img class="box a right zoom" id="s3-after1" src="img/look-field.jpg" alt="귤밭에서 입은 갈 GAL 워크웨어">
+   <img class="box a right zoom" id="s3-after2" src="img/look-sea.jpg" alt="바닷가에서 입은 갈 GAL 워크웨어">
+   <div class="box lb a" id="s3-lb1">전통 갈옷</div>
+   <div class="box lb a" id="s3-lb2">갈 GAL</div>
+   <div class="box a" id="s3-line"><b>감물염색은 그대로,</b>&nbsp; 모양은 요즘 입는 워크웨어로</div>
+   <div class="box a" id="s3-price">손수건부터 자켓, 부츠까지 15가지 · 18,000원부터</div>
+  </section>
+
+  <section class="slide light" id="slide4">
+   <div class="box title a" id="s4-title">웹사이트에서 직접 보여 드릴게요</div>
+   <div class="box card a left" id="s4-c1" style="top:175px"><span class="no">01</span><h3>내 옷의 1년 뒤 미리보기</h3><p>입는 횟수와 세탁 습관을 고르면, 1년 뒤 바랜 모습을 보여 줍니다</p></div>
+   <div class="box card a left" id="s4-c2" style="top:310px"><span class="no">02</span><h3>나에게 맞는 코디 제안</h3><p>평소 입는 옷을 적으면, 어울리는 상품과 입는 법을 골라 줍니다</p></div>
+   <div class="box card a left" id="s4-c3" style="top:445px"><span class="no">03</span><h3>옷 고르기 상담 챗봇</h3><p>예산과 상황을 말하면, 맞는 상품을 바로 알려 줍니다</p></div>
+   <div class="box a" id="s4-btn">웹사이트 열기 &nbsp;→</div>
+   <div class="box a" id="s4-url"><b>jejugal.vercel.app</b><span>안드로이드 앱으로도 똑같이 볼 수 있어요</span></div>
+   <img class="box a right" id="s4-shot" src="img/shot-result.jpg" alt="1년 뒤 미리보기 결과 화면">
+  </section>
+
+  <section class="slide" id="browser">
+   <div id="frame">
+    <div id="bar"><i></i><i></i><i></i><div id="addr">https://jejugal.vercel.app</div></div>
+    <div id="view"><div id="cam">
+     <img class="shot" id="d1" src="img/d1_home.jpg" alt="웹사이트 첫 화면">
+     <img class="shot" id="d2" src="img/d2_year.jpg" alt="내 옷의 1년 뒤 화면">
+     <img class="shot" id="d3" src="img/d3_item.jpg" alt="옷 고르기">
+     <img class="shot" id="d4" src="img/d4_habit.jpg" alt="입는 습관 고르기">
+     <img class="shot" id="d5" src="img/d5_wait.jpg" alt="1년 뒤 모습을 만드는 중">
+     <img class="shot" id="d6" src="img/d6_result.jpg" alt="1년 뒤 결과">
+     <img class="shot" id="d7" src="img/d7_chat.jpg" alt="옷 고르기 상담 창">
+     <img class="shot" id="d8" src="img/d8_answer.jpg" alt="3만 원 이하 추천 답">
+     <div id="mark"></div>
+     <div id="cursor"><div class="ring"></div><svg viewBox="0 0 30 38"><path d="M3 2v30l8-8 5 12 6-3-5-11h11z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    </div></div>
+   </div>
+  </section>
+
+  <section class="slide dark" id="slide5">
+   <img class="box a left" id="s5-photo" src="img/look-field.jpg" alt="귤밭에서 입은 갈 GAL">
+   <div class="box a" id="s5-head">밭에서 입던 옷이,<br>오늘의 일상복이 됩니다</div>
+   <div class="box a" id="s5-copy">입을수록 멋있어지는 옷</div>
+   <div class="box a" id="s5-name">갈 GAL</div>
+   <div class="box a" id="s5-made">기획서 · 브랜드 · 웹사이트 · 안드로이드 앱</div>
+   <div class="box a" id="s5-thanks">감사합니다</div>
+  </section>
+
+  <div id="start"><button id="play" type="button">음성과 함께 재생</button><p>음성 22문장 · 약 2분 · 자막과 움직임이 함께 나와요</p></div>
+ </div>
+ </div>
+ <div id="sub" aria-live="polite"><span id="subno"></span><span id="subtext">‘음성과 함께 재생’을 누르면 시작해요.</span></div>
+ <div id="ctl">
+  <button id="bRestart" type="button">처음부터</button>
+  <button id="bPrev" type="button">이전 문장</button>
+  <button id="bPause" type="button">일시정지</button>
+  <button id="bNext" type="button">다음 문장</button>
+  <button id="bFull" type="button">전체 화면</button>
+  <span class="sp"></span><span id="info">움직임 0 / 0 · 0:00</span>
+ </div>
+</div>
+
+<script>
+/* 문장마다: 자막, 음성 파일, 미리 잰 길이(초, 음성이 안 열릴 때 씀), 움직임 [음성 시작 후 몇 초, 할 일, 대상...] */
+const LINES=[
+ {t:'안녕하세요, 임한서입니다.',d:3.1,c:[[0,'slide','slide1'],[0,'show','s1-bg'],[0.5,'show','s1-sub']]},
+ {t:'저는 제주의 전통 의상 갈옷을, 요즘 매일 입는 옷으로 다시 풀어 본 브랜드 갈 GAL을 소개하겠습니다.',d:8.1,c:[[0,'show','s1-title'],[4.2,'show','s1-tag']]},
+ {t:'갈옷은 제주의 전통 의상입니다.',d:3.2,c:[[0,'slide','slide2'],[0.2,'show','s2-title'],[0.9,'show','s2-photo'],[1.6,'show','s2-cap']]},
+ {t:'덜 익은 감, 풋감의 즙으로 천을 물들이고 햇볕에 말려서 이런 갈색을 냅니다.',d:6.7,c:[[0,'show','s2-f1']]},
+ {t:'질기고 땀이 나도 몸에 잘 붙지 않아서, 제주 사람들이 밭일할 때 입던 작업복이었습니다.',d:7.6,c:[[0,'show','s2-f2'],[4.4,'show','s2-f3']]},
+ {t:'저는 이 갈옷을 사람들이 일상에서 자연스럽게, 예쁘게 입을 수 있게 재해석해 봤습니다.',d:7.5,c:[[0,'slide','slide3'],[0.2,'show','s3-title'],[0.9,'show','s3-before'],[1.5,'show','s3-lb1'],[4.6,'show','s3-arrow']]},
+ {t:'감물염색은 그대로 두고, 모양은 셔츠, 스웨트, 자켓 같은 빈티지 워크웨어로 바꿨습니다.',d:8.8,c:[[0,'show','s3-after1'],[0.6,'show','s3-after2'],[1.2,'show','s3-lb2'],[3.0,'show','s3-line']]},
+ {t:'귤밭에서도, 바닷가에서도, 출근길에도 입을 수 있는 옷입니다.',d:6.2,c:[[0,'show','s3-price']]},
+ {t:'이 브랜드를 웹사이트로 만들었습니다.',d:3.4,c:[[0,'slide','slide4'],[0.2,'show','s4-title'],[0.8,'show','s4-c1'],[1.3,'show','s4-c2'],[1.8,'show','s4-c3']]},
+ {t:'직접 보여 드리겠습니다.',d:2.5,c:[[0,'show','s4-btn'],[0.3,'show','s4-url'],[0.6,'show','s4-shot'],[1.4,'press','s4-btn']]},
+ {t:'첫 화면입니다.',d:1.9,c:[[0,'slide','browser'],[0,'shot','d1'],[0,'cam','full']]},
+ {t:'“입을수록 멋있어지는 옷”이 갈 GAL의 핵심입니다.',d:3.9,c:[[0.1,'cam',[4,40,66,78]]]},
+ {t:'감물 옷은 입을수록 색이 바래면서 멋이 납니다.',d:4.2,c:[[0,'cam','full'],[0.8,'cursor',12.5,85.5],[2.1,'click'],[2.6,'shot','d2'],[2.8,'cursor',68,62]]},
+ {t:'그래서 내 습관을 고르면, 1년 뒤 내 옷이 어떻게 변할지 보여 주는 기능을 만들었습니다.',d:7.6,c:[[0,'shot','d3'],[0.1,'cursor',68,40],[0.9,'click'],[1.1,'mark',59.2,21.4,77,59],[2.4,'unmark'],[2.5,'shot','d4'],[2.7,'cursor',19,56.5],[3.4,'click'],[3.6,'cursor',50,47.2],[4.3,'click'],[4.5,'cursor',81,56.5],[5.2,'click'],[5.5,'cursor',10.4,69],[6.3,'click'],[6.7,'shot','d5']]},
+ {t:'이렇게 새 옷부터 나의 1년 뒤까지 한 장으로 볼 수 있습니다.',d:5.3,c:[[0,'shot','d6'],[0,'hide'],[0.4,'cam',[19,8,50,76]],[2.6,'mark',34.4,41.8,48.3,74.6]]},
+ {t:'어떤 옷을 살지 고민될 때는 상담 창에 물어보면 됩니다.',d:5.0,c:[[0,'unmark'],[0,'cam','full'],[0.6,'cursor',94.4,95.4],[1.7,'click'],[2.0,'shot','d7'],[2.4,'cam',[60,44,100,100]]]},
+ {t:'예산을 고르면 맞는 상품을 바로 알려 줍니다.',d:3.9,c:[[0,'cursor',82.9,66.3],[1.0,'click'],[1.4,'shot','d8'],[1.5,'hide'],[1.9,'mark',79.8,71.8,96.3,80.2]]},
+ {t:'이 웹사이트는 안드로이드 앱으로도 똑같이 볼 수 있게 만들었습니다.',d:5.5,c:[[0,'unmark'],[0,'slide','slide4'],[0.8,'glow','s4-url']]},
+ {t:'제주 사람들이 밭에서 입던 옷이, 오늘 우리가 매일 입는 옷이 될 수 있다는 것.',d:6.6,c:[[0,'slide','slide5'],[0.2,'show','s5-photo'],[0.9,'show','s5-head']]},
+ {t:'그게 갈 GAL이 보여 주고 싶은 것입니다.',d:3.2,c:[[0,'show','s5-name']]},
+ {t:'입을수록 멋있어지는 옷, 갈 GAL이었습니다.',d:4.0,c:[[0,'show','s5-copy'],[1.8,'show','s5-made']]},
+ {t:'감사합니다.',d:1.7,c:[[0,'show','s5-thanks']]}
+];
+const AUDIO=i=>`../발표_음성/${String(i+1).padStart(2,'0')}_슬라이드${slideNo(i)}.wav`;
+const SLIDE_OF=[1,1,2,2,2,3,3,3,4,4,4,4,4,4,4,4,4,4,5,5,5,5];
+const slideNo=i=>SLIDE_OF[i];
+const GAP=0.45, GAP_SCENE=0.9;
+/* 음성은 미리 모두 불러 둬서 문장 사이가 끊기지 않게 */
+const AUD=LINES.map((_,i)=>{const a=new Audio(AUDIO(i));a.preload="auto";return a});
+
+const $=id=>document.getElementById(id);
+const stage=$('stage'),fit=$('fit'),cam=$('cam'),cursor=$('cursor'),mark=$('mark');
+const VW=1269,VH=714;
+/* 움직임에 번호 붙이기: 문장 순서, 문장 안의 시간 순서대로 1번부터 */
+let total=0;LINES.forEach(l=>{l.c.sort((a,b)=>a[0]-b[0]);l.first=total+1;total+=l.c.length});
+
+/* 화면 크기에 맞추기 */
+function resize(){const sub=$('sub').offsetHeight+$('ctl').offsetHeight+44;const s=Math.min((innerWidth-24)/1333,(innerHeight-sub)/750);
+ stage.style.transform=`scale(${s})`;fit.style.width=1333*s+'px';fit.style.height=750*s+'px';$('sub').style.width=1333*s+'px'}
+addEventListener('resize',resize);resize();
+
+/* 움직임 */
+let camScale=1;
+function setCam(r){let s=1,tx=0,ty=0;
+ if(r!=='full'){const [x0,y0,x1,y1]=r,w=(x1-x0)/100*VW,h=(y1-y0)/100*VH;s=Math.min(VW/w,VH/h);
+  let cx=(x0+x1)/200*VW,cy=(y0+y1)/200*VH;const hw=VW/2/s,hh=VH/2/s;cx=Math.min(Math.max(cx,hw),VW-hw);cy=Math.min(Math.max(cy,hh),VH-hh);
+  tx=VW/2-cx*s;ty=VH/2-cy*s}
+ camScale=s;cam.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;cursor.querySelector('svg').style.transform=`scale(${1/s})`}
+function act(c){const [,k,a,b,x,y]=c;
+ if(k==='slide'){document.querySelectorAll('.slide').forEach(e=>e.classList.toggle('on',e.id===a))}
+ else if(k==='show'){$(a).classList.add('in')}
+ else if(k==='press'){const e=$(a);e.classList.remove('press');void e.offsetWidth;e.classList.add('press')}
+ else if(k==='glow'){$(a).classList.add('glow')}
+ else if(k==='shot'){document.querySelectorAll('.shot').forEach(e=>e.classList.toggle('on',e.id===a))}
+ else if(k==='cam'){setCam(a)}
+ else if(k==='cursor'){cursor.classList.add('on');cursor.style.left=a+'%';cursor.style.top=b+'%'}
+ else if(k==='hide'){cursor.classList.remove('on')}
+ else if(k==='click'){cursor.classList.remove('click');void cursor.offsetWidth;cursor.classList.add('click')}
+ else if(k==='mark'){const fresh=!mark.classList.contains('on');if(fresh)mark.style.transition='opacity .5s';Object.assign(mark.style,{left:a+'%',top:b+'%',width:(x-a)+'%',height:(y-b)+'%'});if(fresh){void mark.offsetWidth;mark.style.transition=''}mark.classList.add('on')}
+ else if(k==='unmark'){mark.classList.remove('on')}}
+function resetAll(){document.querySelectorAll('.in,.on,.glow,.press,.click').forEach(e=>e.classList.remove('in','on','glow','press','click'));setCam('full');Object.assign(cursor.style,{left:'50%',top:'60%'})}
+
+/* 재생 */
+let clock=0,lastT=performance.now()/1000,idx=0,ci=0,audio=null,fake=null,paused=false,playing=false,waitLeft=0,waitAt=0,done=0,elapsedBase=0;
+const cues=()=>LINES[idx].c;
+function now(){if(audio&&!audio.error)return audio.currentTime;if(fake)return (paused?fake.pausedAt:performance.now()/1000)-fake.t0;return 0}
+function subtitle(i){$('subno').textContent=(i+1)+' / '+LINES.length;$('subtext').textContent=LINES[i].t}
+function jump(n){/* n번 문장 앞까지는 바로 적용하고 n번부터 재생 */
+ stopAudio();stage.classList.add('instant');resetAll();done=0;elapsedBase=0;
+ for(let i=0;i<n;i++){LINES[i].c.forEach(act);done+=LINES[i].c.length;elapsedBase+=LINES[i].d+gapAfter(i)}
+ clock=elapsedBase;
+ cursor.classList.remove('click');void stage.offsetWidth;stage.classList.remove('instant');
+ idx=n;ci=0;playLine()}
+function gapAfter(i){return i+1<LINES.length&&LINES[i+1].c.some(c=>c[1]==='slide')?GAP_SCENE:GAP}
+function stopAudio(){if(audio){audio.onended=null;audio.onerror=null;audio.pause();audio.currentTime=0;audio=null}fake=null;waitLeft=0}
+function playLine(){if(idx>=LINES.length){finish();return}
+ subtitle(idx);ci=0;const i=idx;
+ audio=AUD[i];if(audio.error){audio=null;fake={t0:performance.now()/1000,pausedAt:0};return}audio.currentTime=0;audio.onended=()=>{if(i===idx)endLine()};
+ audio.onerror=()=>{if(i!==idx)return;audio=null;fake={t0:performance.now()/1000,pausedAt:0};if(paused)fake.pausedAt=performance.now()/1000};
+ audio.play().catch(()=>{if(i===idx&&audio){audio=null;fake={t0:performance.now()/1000,pausedAt:0}}});
+ if(paused&&audio)audio.pause()}
+function endLine(){while(ci<cues().length){act(cues()[ci++]);done++}
+ stopAudio();elapsedBase+=LINES[idx].d+gapAfter(idx);idx++;
+ if(idx>=LINES.length){finish();return}
+ waitLeft=gapAfter(idx-1);waitAt=performance.now()/1000}
+function finish(){playing=false;$('bPause').textContent='일시정지';$('subno').textContent='끝';$('subtext').textContent='발표가 끝났어요. ‘처음부터’를 누르면 다시 재생해요.'}
+function tick(){const nt=performance.now()/1000;if(playing&&!paused)clock+=nt-lastT;lastT=nt;
+ if(playing&&!paused){
+  if(waitLeft>0){const t=performance.now()/1000;waitLeft-=t-waitAt;waitAt=t;if(waitLeft<=0){waitLeft=0;playLine()}}
+  else if(idx<LINES.length){const t=now();
+   while(ci<cues().length&&t>=cues()[ci][0]){act(cues()[ci++]);done++}
+   if(fake&&t>=LINES[idx].d)endLine()}
+ }
+ const sec=Math.floor(clock);$('info').textContent=`움직임 ${done} / ${total} · ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+function start(n){clock=0;$('start').hidden=true;playing=true;paused=false;$('bPause').textContent='일시정지';jump(n)}
+function togglePause(){if(!playing){start(0);return}
+ paused=!paused;$('bPause').textContent=paused?'계속':'일시정지';
+ if(audio){paused?audio.pause():audio.play()}
+ if(fake){if(paused)fake.pausedAt=performance.now()/1000;else fake.t0+=performance.now()/1000-fake.pausedAt}
+ waitAt=performance.now()/1000}
+$('play').onclick=()=>start(0);
+$('bRestart').onclick=()=>start(0);
+$('bPrev').onclick=()=>start(Math.max(0,(playing?idx:LINES.length)-1-(waitLeft>0?0:0)));
+$('bNext').onclick=()=>start(Math.min(LINES.length-1,(playing?idx:-1)+1));
+$('bPause').onclick=togglePause;
+$('bFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();togglePause()}else if(e.key==='ArrowRight')$('bNext').click();else if(e.key==='ArrowLeft')$('bPrev').click();else if(e.key==='f'||e.key==='F')$('bFull').click()});
+/* 처음 화면: 표지만 보이게 */
+stage.classList.add('instant');act([0,'slide','slide1']);act([0,'show','s1-bg']);act([0,'show','s1-sub']);act([0,'show','s1-title']);act([0,'show','s1-tag']);void stage.offsetWidth;stage.classList.remove('instant');
+</script>
+</body>
+</html>

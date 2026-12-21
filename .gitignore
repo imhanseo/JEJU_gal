@@ -38,3 +38,6 @@ android/build/
 android/app/build/
 *.apk
 *.aab
+
+# PowerPoint와 Office가 파일을 열 때 만드는 임시 파일
+~$*

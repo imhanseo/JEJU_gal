@@ -38,6 +38,8 @@
 | 내 컴퓨터 테스트 서버 (Windows PowerShell) | `test-server/server.ps1` |
 | 안드로이드 앱 | `android/`, `.github/workflows/android.yml` |
 | 기획서 | `docs/기획서.md` |
+| 발표 PPT와 대본 (짧은 주소 /ppt, /script) | `갈GAL_발표.pptx`, `ppt/`, `갈GAL_발표_대본.md`, `script/` |
+| 발표 음성, 음성과 함께 재생, 발표 영상 | `발표_음성/`, `발표_자동재생/`, `갈GAL_발표_영상.mp4` |
 
 ## 확인하는 법
 
